@@ -1,5 +1,17 @@
 # Refresh-log
 
+## 1. december 2026 (4) — Sports Worlds gamle navn i ugens gennemgang; de sidste åbne punkter venter på kilder
+
+Brugerens «gør det du anbefaler»: ingen undtagelser fra reglen om to kilder. Data er uændret.
+- **Ugens gennemgang genkendte ikke Sports Worlds CVR-enheder.** Sportmaster Danmark ApS' butikker hedder stadig
+  «SPORT MASTER Spinderiet» osv., så Valby og Odense SV stod som «ingen enhed med kædens navn». Gennemgangen ville
+  derfor aldrig have set, at CVR lukkede dem. `MAERKE_NAVN` kender nu navnet Sport Master/Sportmaster, og de to står
+  som «kilderne er uenige» (CVR aktiv). Kædens egne sider skriver «Lukket» alle dage, og Valby-siden har «Last Day
+  Of Trade». Når CVR lukker enhederne, er der to kilder, og rækkerne fjernes. Sports World Aalborg står på
+  Bispensgade 5B hos os, men CVR-enheden står på nr. 5; kædens side for Aalborg er væk.
+- **Venter:** de to Peugeot-rækker venter på brugerens opslag på Virk og peugeot.dk, som er spærret for os (403 og
+  robots.txt). Svane Hjørring venter på en kilde mere. Matas Ugandavej skal fjernes efter 11-12.
+
 ## 1. december 2026 (3) — de åbne punkter: 8 rækker rettet med to kilder, 4 ladetal afgjort som uafklarede
 
 Brugerens «fiks det» om de åbne punkter, der ventede på en kilde mere. Hver rettelse har to positive kilder, som

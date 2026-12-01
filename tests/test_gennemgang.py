@@ -34,10 +34,13 @@ class TestMaerkeOgAdresse(unittest.TestCase):
                                  ('Coop 365discount', '365discount Ebeltoft'), ('Matas', 'MATAS 14170'),
                                  ('H&M', '829 H & M HENNES & MAURITZ A/S'),
                                  ('Joe & The Juice', 'JOE & THE JUICE - Store Kongensgade'),
-                                 ('Apoteksudsalg', 'Svebølle Apotek'), ('Gasoline Grill', 'Gasoline Grill ApS')]:
+                                 ('Apoteksudsalg', 'Svebølle Apotek'), ('Gasoline Grill', 'Gasoline Grill ApS'),
+                                 ('Sports World', 'SPORT MASTER Spinderiet'), ('Sports World', 'SPORTMASTER Viby'),
+                                 ('Sports World', 'Sports World Sønderborg'), ('Sports World', 'Sportmaster Danmark ApS')]:
             self.assertTrue(G.maerke_rx(maerke).search(cvr_navn), (maerke, cvr_navn))
         for maerke, andet in [('Netto', 'Nettolager ApS'), ('H&M', 'Thomsen Holding'), ('Matas', 'Matassen ApS'),
-                              ('Coop 365discount', 'Coop Danmark A/S')]:
+                              ('Coop 365discount', 'Coop Danmark A/S'), ('Sports World', 'Sport 24 Valby'),
+                              ('Sports World', 'World of Sports ApS')]:
             self.assertFalse(G.maerke_rx(maerke).search(andet), (maerke, andet))
 
     def test_adressen_deles_til_dar(self):

@@ -93,6 +93,10 @@ MAERKE_NAVN = {
     'H&M': r'\bh\s*&\s*m\b|hennes',
     "McDonald's": r'mc\s*donald',
     'Joe & The Juice': r'joe\s*(?:&|and)?\s*the\s*juice',
+    # Sports World hed Sportmaster; Sportmaster Danmark ApS' butiksenheder hedder stadig 'SPORT MASTER Spinderiet',
+    # 'SPORTMASTER Viby' osv. (01-12-2026). Uden det stod Valby, Odense SV og Aalborg som 'ingen enhed med kaedens
+    # navn', og gennemgangen ville aldrig se, at CVR lukkede dem.
+    'Sports World': r'\bsports?\s*world\b|\bsport\s*master\b',
 }
 
 
