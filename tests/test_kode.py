@@ -672,6 +672,31 @@ class UgensVarsel(unittest.TestCase):
         self.assertEqual(rc, 1, ud)
         self.assertIn('reconcile:   KILDE-FEJL (goon)', ud)
 
+    def test_fejler_igen_staar_foerst(self):
+        """01-12-2026: en henter, der fejler anden uge i traek (refresh_retail.HENTER_HISTORIK), staar oeverst."""
+        rc, ud = self._koer(self.ALT_OK, retail=self.REN +
+                            '  normal           HENTER FEJLEDE  (2 forsøg) RuntimeError: x\n'
+                            '  q8_ladere        HENTER FEJLEDE  (2 forsøg) RuntimeError: y\n'
+                            '  q8_ladere        FEJLER IGEN     4. uge i træk (første fejl 26-10-2026): kædens rækker\n')
+        self.assertEqual(rc, 1, ud)
+        fejl = [l for l in ud.splitlines() if l.startswith('::error::')]
+        self.assertIn('FEJLER IGEN', fejl[0], ud)
+        self.assertEqual(sum('FEJLER IGEN' in l for l in fejl), 1, ud)
+        self.assertEqual(len(fejl), 3, ud)
+
+    def test_job_loftet_rummer_trinnenes_lofter(self):
+        """Jobbet doer midt i et trin, hvis dets loft er mindre end summen af trinnenes (135 mod 165 fra 18-11 til
+        01-12-2026, da registertjekket og gennemgangen var kommet til)."""
+        job = int(re.search(r'\n    timeout-minutes: (\d+)', self.wf).group(1))
+        trin = [int(m) for m in re.findall(r'\n        timeout-minutes: (\d+)', self.wf)]
+        self.assertGreaterEqual(len(trin), 10)
+        self.assertGreaterEqual(job, sum(trin) + 5, (job, trin))
+
+    def test_henter_historikken_committes(self):
+        import refresh_retail
+        commit = self.trin.get('Commit frisk feed', '')
+        self.assertIn(refresh_retail.HENTER_HISTORIK, commit)
+
     def test_sidste_uges_rapport_laeses_ikke(self):
         """Stoppede jobbet foer refresh_retail (fx selvtesten), er rapporten den committede fra sidste uge."""
         rc, ud = self._koer('retail= readme= e2e= validate= reconcile= cvr=',

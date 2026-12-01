@@ -1,5 +1,30 @@
 # Refresh-log
 
+## 1. december 2026 (2) — en fejlet henter prøves igen, og en gentagen fejl står øverst
+
+Brugerens «gå i gang» efter gennemgangen af, hvorfor kørslen fejler hver uge: 8 af de 10 kørsler 30-09 til 30-11
+havde mindst én fejlet henter, 24 fejl i alt på 16 forskellige hentere. Det svarer til, at hver af de 74-122 sider
+bliver lagt om cirka én gang om året. Kun Q8's ladere fejlede mere end to uger i træk (fire). Ændringen rører ikke data.
+- **Genforsøg:** hentningen kører nu før sammenligningen. En henter, der fejler i selve hentningen (HENTER FEJLEDE,
+  ROBOTS-STOP, TOMT SVAR), prøves én gang til, når alle er kørt, og tidligst 5 min efter fejlen. Så er en robots.txt,
+  der svarede 5xx, også udløbet i cachen. Lykkes det, står der HENTET IGEN med den første fejl, og svaret
+  sammenlignes som normalt. Ellers står «(2 forsøg)» foran fejlen. Et læst robots-forbud, 401/403 og
+  Crawl-delay-budgettet prøves ikke igen: henteren ville hente de samme sider og blive stoppet igen. Var hentningen
+  ikke færdig 30 min efter start, prøves intet igen («intet genforsøg: tidsfristen»). De fire forbigående fejl
+  (PowerGo to gange, AmpGo, OIL!) var forsvundet næste dag.
+- **FEJLER IGEN:** `henter_fejl_historik.json` husker, siden hvornår hver henter har fejlet uafbrudt. Fra anden uge
+  i træk får henteren en linje («3. uge i træk (første fejl 16-11-2026)»), som varslet i workflowet viser øverst.
+  Filen committes hver uge og skrives kun med --apply. En henter, der virker, er ude af filen, og en uge uden færdig
+  kørsel bryder ikke rækken.
+- **Tidsgrænser:** retail-trinnet tog 21,7 og 22,6 min 23-11 og 30-11 med 122 kilder (10,9 min med 74), tæt på
+  loftet på 25. Loftet er nu 50 min, og en test holder det mindst 15 min over genforsøgets frist plus slak.
+  Jobbets loft var 135 min, mindre end trinnenes sum (165), siden registertjekket og gennemgangen kom til 18-11.
+  Nu er det 200, og en test holder det over summen. Rapportens sidste linje viser hentningens tid.
+- Kontrol: 470 tests på Python 3.12 og 3.9; 26 af 26 mutanter fanget. Fuld prøvekørsel af alle 122 hentere: 9,5 min
+  lokalt, 0 fejlede, og rapporten er linje for linje som morgenens, bortset fra de fem poster, rettelsen tidligere i
+  dag fjernede. Genforsøget blev ikke udløst (ingen henter fejlede). Det er prøvet i testene, også hele vejen gennem
+  retail_sources med en robots.txt, der svarer 503 og derefter tillader. Første live-prøve er mandag 07-12.
+
 ## 1. december 2026 — Løvbjerg og Nettoline henter igen; undtagelserne tåler roamingkortets stavemåder
 
 Mandagens kørsel 30-11 havde tre hentere med fejl og én undtagelse, der ikke ramte noget. Data er uændret.

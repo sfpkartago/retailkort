@@ -25,7 +25,7 @@ koerslen 08-09-2026 viste at 12 af 26 kandidater var falske.
 Koer:  python3 refresh_retail.py [--apply]
 Uden --apply skrives intet.
 """
-import collections, csv, json, math, os, re, sys, time
+import collections, csv, datetime, json, math, os, re, sys, time
 import retail_sources as RS
 import sources as S
 import dawa
@@ -634,6 +634,111 @@ def _skriv_fund(sti, apply, luk, nye, fejlede):
                    'nye': nye, 'fejlede_hentere': sorted(fejlede)}, f, ensure_ascii=False, indent=1)
 
 
+# Genforsoeg (01-12-2026): af 24 henterfejl i de ti koersler 30-09 til 30-11-2026 var fire forbigaaende (PowerGo to
+# gange, AmpGo og OIL!): kilden svarede igen dagen efter, men ugen stod roed, og kaedens raekker blev ikke holdt op mod
+# den. En henter, der fejler i selve hentningen (HENTER FEJLEDE, ROBOTS-STOP, TOMT SVAR), proeves derfor én gang til,
+# naar alle hentere er koert, og tidligst GENFORSOEG_PAUSE_S efter fejlen. Saa er en robots.txt med et forbigaaende
+# udfald ogsaa udloebet i retail_sources' cache (ROBOTS_GENFORSOEG). Stoppede robots.txt et kald af en grund, der
+# gaelder hele koerslen (et laest forbud, 401/403, Crawl-delay-budgettet), proeves henteren ikke igen: den ville hente
+# de samme sider endnu en gang og blive stoppet igen (_proev_igen).
+# Genforsoegene begynder kun, hvis hentningen sluttede foer GENFORSOEG_FRIST_S efter koerslens start (pausen afkortes
+# til fristen), og intet genforsoeg starter efter fristen + GENFORSOEG_SLAK_S. Trinnet i workflowet tog 21,7 og 22,6
+# min 23-11 og 30-11-2026 med 122 kilder; dets loft skal ligge mindst 15 min over fristen + slakken (testet).
+GENFORSOEG_PAUSE_S = RS.ROBOTS_GENFORSOEG + 15
+GENFORSOEG_FRIST_S = 30 * 60
+GENFORSOEG_SLAK_S = 5 * 60
+
+
+def _hent_en(hent):
+    """Ét kald til en henter -> dict med svaret ('raa') eller fejlteksten ('fejl') og det, kaldet efterlod i
+    retail_sources: robots-stop, omdirigeringer og KILDEFEJL-sporingen. Hver henters spor gemmes for sig, fordi
+    sammenligningen foerst koerer, naar alle hentere (og genforsoegene) er faerdige."""
+    stop_foer, omd_foer = len(RS.ROBOTS_STOP), len(RS.OMDIRIGERING_STOP)
+    RS.KILDEFEJL_KALDT.clear(); RS.KILDEFEJL_RAMT.clear(); RS.KILDEFEJL_TVETYDIG.clear()
+    kald = {'raa': None, 'fejl': None, 'hent': hent, 'forsoeg': 1, 'foerste': None, 'sprunget': False}
+    try:
+        kald['raa'] = hent()
+    except Exception as e:
+        kald['fejl'] = f'{type(e).__name__}: {e}'
+    stop = RS.ROBOTS_STOP[stop_foer:]
+    kald.update(stop=stop, stop_forbigaaende=[RS.robots_forbigaaende(u) for u, _ in stop],
+                omd=RS.OMDIRIGERING_STOP[omd_foer:],
+                kf_kaldt=set(RS.KILDEFEJL_KALDT), kf_ramt=set(RS.KILDEFEJL_RAMT),
+                kf_tvetydig=set(RS.KILDEFEJL_TVETYDIG), slut=time.monotonic())
+    return kald
+
+
+def _hentfejl(kald):
+    """Fejlede selve hentningen? -> (status, kort tekst) eller None. Samme raekkefoelge som rapporten."""
+    if kald['fejl'] is not None:
+        return 'HENTER FEJLEDE', kald['fejl']
+    if kald['stop']:
+        return 'ROBOTS-STOP', f"{len(kald['stop'])} kald stoppet ({kald['stop'][0][0]})"
+    return None if kald['raa'] else ('TOMT SVAR', '0 poster')
+
+
+def _proev_igen(kald):
+    """Et genforsoeg ved HENTER FEJLEDE, ROBOTS-STOP og TOMT SVAR - men ikke, hvis robots.txt stoppede et kald af en
+    grund, der ogsaa gaelder om fem minutter (se retail_sources.robots_forbigaaende)."""
+    return bool(_hentfejl(kald)) and all(kald['stop_forbigaaende'])
+
+
+def _hent_alle(kaeder, start):
+    """Alle hentere i KAEDER's raekkefoelge og de fejlede én gang til (se GENFORSOEG_PAUSE_S). -> [(navn, kald)]; et
+    genforsoegt kald har forsoeg=2 og 'foerste' = det foerste forsoegs fejl, og 'sprunget' er sat, hvis fristen
+    forhindrede genforsoeget."""
+    hentet = [(navn, _hent_en(hent)) for navn, hent in kaeder]
+    igen = [i for i, (_, kald) in enumerate(hentet) if _proev_igen(kald)]
+    if not igen:
+        return hentet
+    frist = start + GENFORSOEG_FRIST_S
+    nu = time.monotonic()
+    if nu > frist:
+        for i in igen:
+            hentet[i][1]['sprunget'] = True
+        return hentet
+    vent = min(max(hentet[i][1]['slut'] for i in igen) + GENFORSOEG_PAUSE_S, frist) - nu
+    if vent > 0:
+        time.sleep(vent)
+    for i in igen:
+        navn, kald = hentet[i]
+        if time.monotonic() > frist + GENFORSOEG_SLAK_S:
+            kald['sprunget'] = True
+            continue
+        ny = _hent_en(kald['hent'])
+        status, tekst = _hentfejl(kald)
+        ny.update(forsoeg=2, foerste=f'{status}: {tekst}')
+        hentet[i] = (navn, ny)
+    return hentet
+
+
+# FEJLER IGEN (01-12-2026): Q8's ladere fejlede fire uger i traek (26-10 til 16-11-2026), og hver uges roede linje saa
+# ud som den forriges. HENTER_HISTORIK husker, siden hvornaar hver henter har fejlet uafbrudt; fra anden uge faar den
+# en FEJLER IGEN-linje, som varslet i workflowet viser foerst. Filen skrives kun med --apply (den ugentlige koersel,
+# som committer den); proevekoersler laeser den kun. En henter, der virker i en koersel, er ude af filen og starter
+# forfra; en uge uden faerdig koersel (op til HISTORIK_HUL_DAGE mellem to) bryder ikke raekken.
+HENTER_HISTORIK = 'henter_fejl_historik.json'
+HISTORIK_HUL_DAGE = 15
+
+
+def _idag():
+    return datetime.date.today()
+
+
+def _ny_henter_historik(historik, fejlede, idag):
+    """-> {henter: {'foerst': iso-dato, 'sidst': iso-dato}} for hentere, der fejler i dag."""
+    ny = {}
+    for n in sorted(fejlede):
+        h = historik.get(n) if isinstance(historik.get(n), dict) else None
+        try:
+            fortsat = h is not None and 0 <= (idag - datetime.date.fromisoformat(h['sidst'])).days <= HISTORIK_HUL_DAGE
+            foerst = datetime.date.fromisoformat(h['foerst']) if fortsat else idag
+        except (KeyError, TypeError, ValueError):
+            foerst = idag
+        ny[n] = {'foerst': min(foerst, idag).isoformat(), 'sidst': idag.isoformat()}
+    return ny
+
+
 def main(apply=False, fund_fil=None):
     dawa.tag_dar_laas('refresh_retail.py')      # én DAR-tung koersel ad gangen (se dawa)
     filer = {fn: _laes(fn) for fn in FILER}
@@ -656,25 +761,31 @@ def main(apply=False, fund_fil=None):
     kf_tvetydig = {}                      # KILDEFEJL-noegle -> henteren, hvor den ramte poster langt fra hinanden
     KENDT_RAMT.clear(); KENDT_SAMMENLIGNET.clear(); KENDT_HENTER.clear()
 
-    for navn, hent in KAEDER:
-        stop_foer, omd_foer = len(RS.ROBOTS_STOP), len(RS.OMDIRIGERING_STOP)
-        RS.KILDEFEJL_KALDT.clear(); RS.KILDEFEJL_RAMT.clear(); RS.KILDEFEJL_TVETYDIG.clear()
-        try:
-            raa = hent()
-        except Exception as e:
-            linjer.append(f'  {navn:16} HENTER FEJLEDE  {type(e).__name__}: {e}'[:250]); n_fejl += 1
+    start = time.monotonic()
+    hentet = _hent_alle(KAEDER, start)
+    t_hentet = time.monotonic()
+    n_igen = sum(1 for _, kald in hentet if kald['forsoeg'] == 2)
+    for navn, kald in hentet:
+        raa = kald['raa']
+        # Foran fejlteksten: om fejlen ogsaa kom ved genforsoeget, eller om fristen sprang det over.
+        forsoeg = '(2 forsøg) ' if kald['forsoeg'] == 2 else '(intet genforsøg: tidsfristen) ' if kald['sprunget'] else ''
+        if kald['forsoeg'] == 2 and not _hentfejl(kald):
+            linjer.append(f'  {navn:16} HENTET IGEN     første forsøg: {kald["foerste"]}; genforsøget gav {len(raa)} '
+                          f'poster, som sammenlignes som normalt'[:250])
+        if kald['fejl'] is not None:
+            linjer.append(f'  {navn:16} HENTER FEJLEDE  {forsoeg}{kald["fejl"]}'[:250]); n_fejl += 1
             fejlede.add(navn); continue
         # Stoppede robots.txt (eller Crawl-delay-budgettet) et kald undervejs, kan svaret mangle sider -
         # ogsaa naar henteren selv slugte fejlen. Saa bruges det ikke; ellers blev de sider til falske
         # lukninger (review 14-10-2026).
-        omd = RS.OMDIRIGERING_STOP[omd_foer:]
+        omd = kald['omd']
         if omd:
             # Antal SIDER: en side, der er vaek, proeves igen og staar saa to gange i listen (testene 14-10-2026).
             linjer.append(f'  {navn:16} OMDIRIGERING    {len({u for u, _ in omd})} side(r) flytter til en sti, robots.txt forbyder '
                           f'(fx {omd[0][0]}) — fulgt ikke; siderne regnes som væk'[:250])
-        stop = RS.ROBOTS_STOP[stop_foer:]
+        stop = kald['stop']
         if stop:
-            linjer.append(f'  {navn:16} ROBOTS-STOP     {len(stop)} kald stoppet (fx {stop[0][0]}: {stop[0][1]}) '
+            linjer.append(f'  {navn:16} ROBOTS-STOP     {forsoeg}{len(stop)} kald stoppet (fx {stop[0][0]}: {stop[0][1]}) '
                           f'— henterens svar bruges ikke'[:250]); n_fejl += 1
             fejlede.add(navn); continue
         # Et TOMT svar er ikke "kaeden har lukket alle butikker" — det er en henter
@@ -682,16 +793,16 @@ def main(apply=False, fund_fil=None):
         # 200 med en tom shell). Uden dette skrev koerslen "(ingen aendringer)" og
         # exit 0, mens hele maerket stod uden for overvaagning.
         if not raa:
-            linjer.append(f'  {navn:16} TOMT SVAR       kilden svarede med 0 poster — '
+            linjer.append(f'  {navn:16} TOMT SVAR       {forsoeg}kilden svarede med 0 poster — '
                           f'behandles som en fejl, ikke som 0 butikker'); n_fejl += 1
             fejlede.add(navn); continue
         # KILDEFEJL-sporingen samles over hele koerslen og meldes efter loekken (KILDEFEJL UBRUGT). En henter, der fejlede
         # ovenfor, er hoppet ud; en, der foerst fejler herunder (FORKERT HALVDEL, MÆRKE MANGLER, HALVDEL MANGLER), er
         # talt med, men dens maerker holdes ude af 'usikre' efter loekken.
-        for b in sorted(RS.KILDEFEJL_KALDT):
+        for b in sorted(kald['kf_kaldt']):
             kf_kaldt.setdefault(b, []).append(navn)
-        kf_ramt |= RS.KILDEFEJL_RAMT
-        for k in RS.KILDEFEJL_TVETYDIG:
+        kf_ramt |= kald['kf_ramt']
+        for k in sorted(kald['kf_tvetydig']):
             kf_tvetydig.setdefault(k, navn)
         ukoord = [x for x in raa if _koord(x) is None]
         raa = [x for x in raa if _koord(x)]
@@ -1120,6 +1231,31 @@ def main(apply=False, fund_fil=None):
         linjer.append(f'  {h:16} KILDEFEJL TVETYDIG {b}: {gade!r} — noeglen rammer kildeposter mere end '
                       f'{RS.KILDEFEJL_TVETYDIG_M} m fra hinanden, saa den er ikke brugt; giv posten i '
                       f'retail_sources.KILDEFEJL en entydig gadetekst eller fjern den'[:250])
+    # FEJLER IGEN (se HENTER_HISTORIK): ikke en fejllinje mere - henteren har allerede sin linje ovenfor.
+    historik_sti = os.path.join(OUT, HENTER_HISTORIK)
+    historik = {}
+    if os.path.exists(historik_sti):
+        try:
+            with open(historik_sti, encoding='utf-8') as f:
+                historik = json.load(f)
+            if not isinstance(historik, dict):
+                raise ValueError('ikke et JSON-objekt')
+        except (OSError, ValueError) as e:
+            linjer.append(f'  {"(historik)":16} INFO            {HENTER_HISTORIK} kunne ikke læses ({type(e).__name__}: '
+                          f'{e}); ugerne tælles forfra'[:250])
+            historik = {}
+    idag = _idag()
+    ny_historik = _ny_henter_historik(historik, fejlede, idag)
+    for n, h in ny_historik.items():
+        uger = (idag - datetime.date.fromisoformat(h['foerst'])).days // 7 + 1
+        if uger >= 2:
+            foerst = datetime.date.fromisoformat(h['foerst'])
+            linjer.append(f'  {n:16} FEJLER IGEN     {uger}. uge i træk (første fejl {foerst:%d-%m-%Y}): kædens rækker er '
+                          f'ikke holdt op mod kilden siden; ret henteren nu')
+    if apply:
+        with open(historik_sti, 'w', encoding='utf-8') as f:
+            json.dump(ny_historik, f, ensure_ascii=False, indent=1)
+            f.write('\n')
     hentes = {m for k in LADE_KAEDER for m in EJER.get(k, [])}
     for i, (op, rn), ny in skift_linjer:
         linjer[i] += (f'flyt rækken til {ny} i hånden' if (op, rn) in mistet or op not in hentes else
@@ -1142,6 +1278,8 @@ def main(apply=False, fund_fil=None):
           f'{n_afvig} koordinat-afvigelser · {len(fejlede)} henter(e) fejlede ({n_fejl} fejllinjer) · '
           f'{skrevet} fil(er) skrevet · {n_bil} nye bilforhandlere (kun rapport)'
           + ('' if apply else '   [ingen --apply: intet skrevet]'))
+    print(f'Tid: hentning {(t_hentet - start) / 60:.1f} min (heraf {n_igen} genforsøg), i alt '
+          f'{(time.monotonic() - start) / 60:.1f} min')
     # Exit-koden: 2 naar en HENTER fejlede — det er en rigtig fejl, og trinnet skal
     # lyse roedt i Actions. Mulige lukninger og afvigelser er derimod normale fund
     # til gennemsyn og maa ikke faelde jobbet; de staar i loggen.

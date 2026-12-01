@@ -2109,6 +2109,14 @@ def _robots_tilladt(url, agenter=_CLAUDE_AGENTER):
     return all(tillader(r) for r in pr_agent.values())
 
 
+def robots_forbigaaende(url):
+    """Kunne vaertens robots.txt ikke laeses paa grund af et forbigaaende udfald (5xx, timeout eller 429, se
+    _robots_tilladt)? Saa hentes den igen efter ROBOTS_GENFORSOEG, og refresh_retail proever henteren én gang til
+    (01-12-2026). Et laest forbud, 401/403 og Crawl-delay-budgettet gaelder hele koerslen og proeves ikke igen."""
+    p = urllib.parse.urlsplit(url)
+    return f'{p.scheme}://{p.netloc}' in _ROBOTS_FORBIGAAENDE
+
+
 def _ua_navne(v):
     """'ClaudeBot/1.0 (+https://...)' -> ['claudebot']; 'ClaudeBot, GPTBot' -> ['claudebot', 'gptbot'];
     'ClaudeBot;' -> ['claudebot'] (+ versions-tokens). Foer blev hele vaerdien brugt, saa en

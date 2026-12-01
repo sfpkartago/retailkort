@@ -403,6 +403,16 @@ eller et feed, der er bagud, retter jobbets egen rebuild.py, og må ikke stoppe 
   en fejl (HENTER FEJLEDE, ROBOTS-STOP, TOMT SVAR, MÆRKE MANGLER, HALVDEL MANGLER, FORKERT HALVDEL)
   eller KILDEFEJL UBRUGT, eller når reconcile melder en KILDE-FEJL. Dataene er committet før, så ugen
   er ikke tabt. tests/test_kode.py kører trinnets script mod eksempler på rapporter.
+- **En fejlet henter prøves igen, og en gentagen fejl står øverst (01-12-2026):** 8 af de 10 kørsler 30-09 til
+  30-11-2026 havde en fejlet henter, 24 fejl i alt på 16 hentere, og 4 var forbigående. Hentningen kører nu før
+  sammenligningen: en henter med HENTER FEJLEDE, ROBOTS-STOP eller TOMT SVAR prøves én gang til, når alle er kørt,
+  og tidligst 5 min efter fejlen (`refresh_retail.GENFORSOEG_*`). Lykkes det, står der HENTET IGEN, og svaret
+  sammenlignes som normalt; ellers står «(2 forsøg)» i fejllinjen. Et læst robots-forbud, 401/403 og
+  Crawl-delay-budgettet prøves ikke igen (`retail_sources.robots_forbigaaende`), og efter en fast frist starter intet
+  genforsøg. `henter_fejl_historik.json` (committes hver uge, skrives kun med --apply) husker, siden hvornår en
+  henter har fejlet uafbrudt; fra anden uge får den en FEJLER IGEN-linje, som varslet viser først (Q8's ladere
+  fejlede fire uger i træk 26-10 til 16-11). Den sidste linje i rapporten viser, hvor lang tid hentningen tog.
+  Retail-trinnets loft er 50 min (det tog 22,6 min 30-11), og jobbets loft rummer summen af trinnenes (testet).
 - **Ladegrænserne ét sted** (`refresh_retail.LADE_KW`, `LADE_MAX_ANTAL`): refresh_retail og
   refresh_data (Tesla) skriver kun rækker, data-testen godtager, så én kildeværdi ikke kan stoppe ugen.
 - **Én DAR-tung kørsel ad gangen** (`dawa.tag_dar_laas`): validate.py, refresh_data.py,

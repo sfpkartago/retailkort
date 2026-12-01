@@ -12,6 +12,7 @@ import hjaelp  # repo-roden paa sys.path og nettet spaerret (tests/hjaelp.py)
 import collections
 import contextlib
 import csv
+import datetime
 import http.client
 import io
 import json
@@ -22,6 +23,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.error
 import urllib.request
 import urllib.response
 from unittest import mock
@@ -1809,6 +1811,259 @@ class TestRefreshRetailMain(unittest.TestCase):
                                        ekstra_clever=[ny])
         self.en_linje(ud, 'NY BUTIK', 'Lynladestation Horsens Nord')
         self.ingen_linje(ud, 'OPERATØRSKIFTE', 'Horsens Nord')
+
+    # ---- GENFORSØG (01-12-2026): en henter, der fejler i selve hentningen, proeves igen, naar de andre er koert.
+    def _ur(self, start=1000.0):
+        """Et falsk ur: time.monotonic er uret, og time.sleep flytter det frem og noteres i ur['sov']."""
+        ur = {'t': start, 'sov': []}
+
+        def sov(sek=0, *a, **k):
+            ur['sov'].append(sek)
+            ur['t'] += sek
+        st = contextlib.ExitStack()
+        self.addCleanup(st.close)
+        st.enter_context(mock.patch.object(time, 'monotonic', lambda: ur['t']))
+        st.enter_context(mock.patch.object(time, 'sleep', sov))
+        return ur
+
+    @staticmethod
+    def _skiftende(*svar, foer=None):
+        """En henter, der giver svarene i raekkefoelge (en undtagelse rejses; det sidste gentages). foer(n) kaldes
+        foerst ved kald nr. n. -> (henter, liste over kaldene)."""
+        kald = []
+
+        def hent():
+            kald.append(1)
+            if foer:
+                foer(len(kald))
+            s = svar[min(len(kald), len(svar)) - 1]
+            if isinstance(s, Exception):
+                raise s
+            return None if s is None else [dict(p) for p in s]
+        return hent, kald
+
+    def _genforsoeg_data(self):
+        netto = butik('Netto', 'Netto Odense', 'Vestergade 1', '5000', 'Odense C', ODENSE)
+        lidl = butik('Lidl', 'Lidl Køge Ølsemagle', 'Ølsemaglevej 2', '4600', 'Køge', KOEGE)
+        kilde = [som_kilde(netto), post('Netto', 'Netto Ny Vejle', 'Vejlevej 9', '7100', 'Vejle', VEJLE)]
+        return {DAG: [netto, lidl]}, kilde, [som_kilde(lidl)]
+
+    def test_genforsoeg_der_lykkes_bruges_som_normalt(self):
+        """PowerGo (26-10 og 30-11), AmpGo (23-11) og OIL! (02-11) virkede igen dagen efter. Lykkes genforsoeget,
+        sammenlignes svaret som normalt: ingen fejllinje, exit 0, og en HENTET IGEN-linje med det foerste forsoegs fejl."""
+        for navn, foerst, tekst in (('fejl', RuntimeError('HTTP 503 fra kilden'), 'HENTER FEJLEDE: RuntimeError: HTTP 503'),
+                                    ('tomt', [], 'TOMT SVAR: 0 poster')):
+            with self.subTest(navn):
+                filer, kilde, lidl_kilde = self._genforsoeg_data()
+                ur = self._ur()
+                netto, n_kald = self._skiftende(foerst, kilde)
+                lidl, l_kald = self._skiftende(lidl_kilde)
+                rc, ud = self.koer(filer, [('netto', netto), ('lidl', lidl)],
+                                   ejer={'netto': ['Netto'], 'lidl': ['Lidl']})
+                self.assertEqual(rc, 0, ud)
+                self.assertEqual((len(n_kald), len(l_kald)), (2, 1), ud)
+                self.assertEqual(ur['sov'], [R.GENFORSOEG_PAUSE_S], ud)
+                self.en_linje(ud, 'HENTET IGEN', f'første forsøg: {tekst}', 'genforsøget gav 2 poster')
+                self.assertEqual([l.split()[0] for l in self.linjer(ud, 'HENTET IGEN')], ['netto'], ud)
+                self.ingen_linje(ud, 'HENTER FEJLEDE')
+                self.ingen_linje(ud, 'TOMT SVAR')
+                self.en_linje(ud, 'NY BUTIK', 'Netto Ny Vejle')
+                self.kun_tilfoejet(DAG, 1)
+                self.assertEqual(tal(ud), {'nye': 1, 'luk': 0, 'afvig': 0, 'fejl': 0, 'skrevet': 1})
+                self.assertIn('(heraf 1 genforsøg)', ud)
+
+    def test_genforsoeg_der_ogsaa_fejler(self):
+        for navn, svar, status, tekst in (
+                ('fejl', RuntimeError('HTTP 503 fra kilden'), 'HENTER FEJLEDE', '(2 forsøg) RuntimeError: HTTP 503'),
+                ('tomt', None, 'TOMT SVAR', '(2 forsøg) kilden svarede med 0 poster')):
+            with self.subTest(navn):
+                filer, kilde, lidl_kilde = self._genforsoeg_data()
+                self._ur()
+                netto, n_kald = self._skiftende(svar)
+                rc, ud = self.koer(filer, [('netto', netto), ('lidl', henter(*lidl_kilde))],
+                                   ejer={'netto': ['Netto'], 'lidl': ['Lidl']})
+                self.assertEqual(rc, 2, ud)
+                self.assertEqual(len(n_kald), 2)
+                self.en_linje(ud, status, tekst)
+                self.ingen_linje(ud, 'HENTET IGEN')
+                self.assertEqual(tal(ud)['fejl'], 1)
+                self.uroert()
+
+    def test_genforsoeg_efter_forbigaaende_robots_udfald(self):
+        """Hele vejen gennem retail_sources: robots.txt svarer 503 (to gange, saa regnes vaerten som forbudt), og
+        henteren stoppes - ROBOTS-STOP. Efter pausen er udfaldet udloebet (ROBOTS_GENFORSOEG), robots.txt hentes
+        igen og tillader, og genforsoeget bruges (AmpGo 23-11-2026)."""
+        filer, kilde, lidl_kilde = self._genforsoeg_data()
+        v = 'https://kilde.example'
+        ur = self._ur()
+        robots_kald = []
+
+        def urlopen(req, timeout=None, **kw):
+            url = req.full_url if isinstance(req, urllib.request.Request) else req
+            if url == f'{v}/robots.txt':
+                robots_kald.append(ur['t'])
+                if ur['t'] < 1000 + RS.ROBOTS_GENFORSOEG:
+                    raise urllib.error.HTTPError(url, 503, 'Service Unavailable', {}, None)
+                return _Svar(b'User-agent: *\nAllow: /\n')
+            if url == f'{v}/butikker':
+                return _Svar(json.dumps(kilde).encode())
+            raise AssertionError('uventet netkald i testen: ' + url)
+        self._robots({})
+        with mock.patch.object(urllib.request, 'urlopen', urlopen):
+            rc, ud = self.koer(filer, [('netto', lambda: json.loads(RS._text(f'{v}/butikker'))),
+                                       ('lidl', henter(*lidl_kilde))], ejer={'netto': ['Netto'], 'lidl': ['Lidl']})
+        self.assertEqual(rc, 0, ud)
+        # Henteren rejser selv RobotsForbudt, saa det foerste forsoeg er HENTER FEJLEDE (samme raekkefoelge som rapporten)
+        self.en_linje(ud, 'HENTET IGEN', 'første forsøg: HENTER FEJLEDE: RobotsForbudt: robots.txt paa kilde.example '
+                                         'kunne ikke laeses (HTTP 503)')
+        self.ingen_linje(ud, 'ROBOTS-STOP')
+        self.en_linje(ud, 'NY BUTIK', 'Netto Ny Vejle')
+        self.assertEqual(len(robots_kald), 3, robots_kald)          # to 503'ere, saa den nye efter pausen
+
+    def test_intet_genforsoeg_naar_robots_forbyder_eller_budgettet_er_brugt(self):
+        """Et laest forbud, 401/403 og Crawl-delay-budgettet gaelder hele koerslen: henteren ville hente de samme
+        sider igen og blive stoppet igen."""
+        def kald(stop, forbigaaende, fejl=None):
+            return {'raa': [{}], 'fejl': fejl, 'stop': stop, 'stop_forbigaaende': forbigaaende}
+        self.assertTrue(R._proev_igen(kald([('https://a.example/x', 'kunne ikke laeses')], [True])))
+        self.assertFalse(R._proev_igen(kald([('https://a.example/x', 'forbyder /x')], [False])))
+        self.assertFalse(R._proev_igen(kald([('https://a.example/x', 'x'), ('https://b.example/y', 'y')], [True, False])))
+        self.assertFalse(R._proev_igen(kald([('https://a.example/x', 'forbyder /x')], [False], fejl='RobotsForbudt: x')))
+        self.assertTrue(R._proev_igen(kald([], [], fejl='RuntimeError: x')))
+        self.assertFalse(R._proev_igen(kald([], [])))                                  # intet fejlede
+
+    def test_genforsoeg_og_tidsfristen(self):
+        """Sluttede hentningen efter GENFORSOEG_FRIST_S, proeves intet igen; naermer den sig fristen, afkortes pausen;
+        og efter fristen + GENFORSOEG_SLAK_S starter intet genforsoeg mere."""
+        filer, kilde, lidl_kilde = self._genforsoeg_data()
+        ejer = {'netto': ['Netto'], 'lidl': ['Lidl']}
+        boom = RuntimeError('HTTP 503 fra kilden')
+        with self.subTest('efter fristen'):
+            ur = self._ur()
+            netto, n_kald = self._skiftende(boom, kilde)
+            lidl, _ = self._skiftende(lidl_kilde, foer=lambda n: time.sleep(R.GENFORSOEG_FRIST_S + 1))
+            rc, ud = self.koer(filer, [('netto', netto), ('lidl', lidl)], ejer=ejer)
+            self.assertEqual(len(n_kald), 1)
+            self.en_linje(ud, 'HENTER FEJLEDE', '(intet genforsøg: tidsfristen) RuntimeError: HTTP 503')
+            self.assertEqual(ur['sov'], [R.GENFORSOEG_FRIST_S + 1])
+        with self.subTest('pausen afkortes'):
+            ur = self._ur()
+            netto, n_kald = self._skiftende(boom, kilde, foer=lambda n: n == 1 and time.sleep(R.GENFORSOEG_FRIST_S - 60))
+            rc, ud = self.koer(filer, [('netto', netto), ('lidl', henter(*lidl_kilde))], ejer=ejer)
+            self.assertEqual(len(n_kald), 2)
+            self.assertEqual(ur['sov'], [R.GENFORSOEG_FRIST_S - 60, 60])
+            self.en_linje(ud, 'HENTET IGEN', 'genforsøget gav 2 poster')
+        with self.subTest('slakken'):
+            ur = self._ur()
+            netto, n_kald = self._skiftende(boom, foer=lambda n: n == 2 and time.sleep(
+                R.GENFORSOEG_FRIST_S + R.GENFORSOEG_SLAK_S))
+            lidl, l_kald = self._skiftende(boom, lidl_kilde)
+            rc, ud = self.koer(filer, [('netto', netto), ('lidl', lidl)], ejer=ejer)
+            self.assertEqual((len(n_kald), len(l_kald)), (2, 1))
+            self.en_linje(ud, 'HENTER FEJLEDE', '(2 forsøg) RuntimeError')
+            self.en_linje(ud, 'HENTER FEJLEDE', '(intet genforsøg: tidsfristen) RuntimeError')
+            self.assertEqual([l.split()[0] for l in self.linjer(ud, 'HENTER FEJLEDE', 'tidsfristen')], ['lidl'], ud)
+
+    def test_genforsoegets_kildefejl_spor_er_henterens_eget(self):
+        """Sammenligningen koerer foerst, naar alle hentere er hentet; KILDEFEJL-sporet gemmes pr. kald. Et genforsoeg,
+        der rammer posten, er brugt, selv om en anden henter koerte imellem."""
+        raekke = butik('Testkæde', 'Testkæde Skagen', 'Vestre Strandvej 4B', '9990', 'Skagen', AALBORG)
+        andet = butik('Andenkæde', 'Andenkæde Aarhus', 'Testvej 1', '8000', 'Aarhus C', AARHUS)
+        p1 = post('Testkæde', 'Testkæde Skagen', 'Vestre Strandvej 4', '9990', 'Skagen', AALBORG)
+        self._ur()
+        n = []
+
+        def testkaede():
+            n.append(1)
+            ud = RS._ret_kildefejl([dict(p1)])
+            if len(n) == 1:
+                raise RuntimeError('nede efter KILDEFEJL')
+            return ud
+        kf = {('Testkæde', 'vestre strandvej 4'): {'street': 'Vestre Strandvej 4B'}}
+        with mock.patch.object(RS, 'KILDEFEJL', kf):
+            rc, ud = self.koer({DAG: [raekke, andet]},
+                               [('testkaede', testkaede), ('andenkaede', lambda: RS._ret_kildefejl([som_kilde(andet)]))],
+                               ejer={'testkaede': ['Testkæde'], 'andenkaede': ['Andenkæde']})
+        self.assertEqual(rc, 0, ud)
+        self.ingen_linje(ud, 'KILDEFEJL UBRUGT')
+        self.en_linje(ud, 'HENTET IGEN', 'nede efter KILDEFEJL')
+
+    def test_genforsoegets_graenser_passer_til_workflowet(self):
+        """Pausen skal vare laenger end ROBOTS_GENFORSOEG (ellers er robots.txt's udfald stadig i cachen), og trinnets
+        loft i workflowet mindst 15 min over fristen + slakken (behandlingen og CSV'erne kommer efter)."""
+        self.assertGreater(R.GENFORSOEG_PAUSE_S, RS.ROBOTS_GENFORSOEG)
+        with open(os.path.join(hjaelp.ROD, '.github', 'workflows', 'weekly-refresh.yml'), encoding='utf-8') as f:
+            wf = f.read()
+        trin = next(b for b in re.split(r'\n(?=      - name:)', wf) if re.search(r'\n\s+id: retail\n', b))
+        loft = int(re.search(r'timeout-minutes:\s*(\d+)', trin).group(1))
+        self.assertGreaterEqual(loft * 60, R.GENFORSOEG_FRIST_S + R.GENFORSOEG_SLAK_S + 15 * 60)
+
+    # ---- FEJLER IGEN (01-12-2026): Q8's ladere fejlede fire uger i traek, og hver uge lignede den forrige.
+    IDAG = datetime.date(2026, 11, 30)
+
+    def _historik(self, indhold=None):
+        sti = os.path.join(self.mappe, R.HENTER_HISTORIK)
+        if indhold is not None:
+            with open(sti, 'w', encoding='utf-8') as f:
+                f.write(indhold if isinstance(indhold, str) else json.dumps(indhold))
+        return sti
+
+    def _koer_historik(self, historik, fejler=('boom',), apply=True):
+        sti = self._historik(historik)
+        filer, kilde, lidl_kilde = self._genforsoeg_data()
+
+        def boom():
+            raise RuntimeError('HTTP 503 fra kilden')
+        kaeder = [(n, boom) for n in fejler] + [('netto', henter(*kilde))]
+        with mock.patch.object(R, '_idag', return_value=self.IDAG):
+            rc, ud = self.koer(filer, kaeder, ejer={'netto': ['Netto']}, apply=apply)
+        gemt = None
+        if os.path.exists(sti):
+            with open(sti, encoding='utf-8') as f:
+                gemt = f.read()
+        return rc, ud, gemt
+
+    def test_fejler_igen_fra_anden_uge(self):
+        rc, ud, gemt = self._koer_historik({'boom': {'foerst': '2026-11-16', 'sidst': '2026-11-23'},
+                                            'netto': {'foerst': '2026-11-23', 'sidst': '2026-11-23'}})
+        self.en_linje(ud, 'FEJLER IGEN', '3. uge i træk (første fejl 16-11-2026)', 'ret henteren nu')
+        self.assertEqual([l.split()[0] for l in self.linjer(ud, 'FEJLER IGEN')], ['boom'], ud)
+        self.assertEqual(json.loads(gemt), {'boom': {'foerst': '2026-11-16', 'sidst': '2026-11-30'}})   # netto virker
+        self.assertEqual(tal(ud)['fejl'], 1)                  # ikke en fejllinje mere
+        self.assertEqual(rc, 2)
+
+    def test_foerste_uge_og_et_brud_giver_ingen_linje(self):
+        for navn, h, foerst in (('ny', {}, '2026-11-30'),
+                                ('samme dag', {'boom': {'foerst': '2026-11-30', 'sidst': '2026-11-30'}}, '2026-11-30'),
+                                ('virkede imellem', {'boom': {'foerst': '2026-11-01', 'sidst': '2026-11-14'}},
+                                 '2026-11-30'),
+                                ('et hul paa 15 dage', {'boom': {'foerst': '2026-11-08', 'sidst': '2026-11-15'}},
+                                 '2026-11-08')):
+            with self.subTest(navn):
+                rc, ud, gemt = self._koer_historik(h)
+                self.assertEqual(json.loads(gemt), {'boom': {'foerst': foerst, 'sidst': '2026-11-30'}})
+                if foerst == '2026-11-30':
+                    self.ingen_linje(ud, 'FEJLER IGEN')
+                else:
+                    self.en_linje(ud, 'FEJLER IGEN', '4. uge i træk (første fejl 08-11-2026)')
+
+    def test_historikken_skrives_kun_med_apply(self):
+        h = json.dumps({'boom': {'foerst': '2026-11-23', 'sidst': '2026-11-23'}})
+        rc, ud, gemt = self._koer_historik(h, apply=False)
+        self.en_linje(ud, 'FEJLER IGEN', '2. uge i træk')        # proevekoerslen viser linjen ...
+        self.assertEqual(gemt, h)                                 # ... men roerer ikke filen
+        rc, ud, gemt = self._koer_historik(None, fejler=())      # alt virker: filen toemmes
+        self.assertEqual(json.loads(gemt), {})
+
+    def test_ulaeselig_historik_stopper_ikke_koerslen(self):
+        for indhold in ('{ikke json', '[1, 2]', json.dumps({'boom': {'foerst': 'i går'}})):
+            with self.subTest(indhold):
+                rc, ud, gemt = self._koer_historik(indhold)
+                self.en_linje(ud, 'NY BUTIK', 'Netto Ny Vejle')
+                self.assertEqual(json.loads(gemt), {'boom': {'foerst': '2026-11-30', 'sidst': '2026-11-30'}})
+                self.ingen_linje(ud, 'FEJLER IGEN')
+                if indhold != json.dumps({'boom': {'foerst': 'i går'}}):
+                    self.en_linje(ud, 'INFO', R.HENTER_HISTORIK, 'ugerne tælles forfra')
 
     # ---- KENDT UBRUGT (24-11-2026): en afgjort undtagelse i KENDT_UDEN_KILDE, der ikke bruges mere, meldes.
     def test_kendt_ubrugt_meldes_naar_kilden_har_raekken_igen(self):
