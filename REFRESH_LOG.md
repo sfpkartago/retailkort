@@ -1,5 +1,43 @@
 # Refresh-log
 
+## 1. december 2026 (3) — de åbne punkter: 8 rækker rettet med to kilder, 4 ladetal afgjort som uafklarede
+
+Brugerens «fiks det» om de åbne punkter, der ventede på en kilde mere. Hver rettelse har to positive kilder, som
+står i batchen (uge49a_aabne_punkter_batch.json i arbejdsmappen). Fravær er ikke brugt som kilde.
+- **Ladere (3 rettet):**
+  - OK Galten, Klank: 4 -> 8 udtag. OK's liste og roamingkortet (8 x 300 kW DK*OKO) siger begge 8.
+  - OK Svendborg, Tvedvej: 300 -> 400 kW og 4 -> 6 udtag. OK's liste siger 400 og 6. Roamingkortet viser
+    6 udtag, heraf 2 à 360 kW; det svarer til 400 hos OK, som ved 35 andre OK-rækker.
+  - E.ON's anlæg på Rindumgaards Allé, Ringkøbing: 4 -> 8 udtag, og navnet er rettet fra «Sunset Boulevard -
+    Ringkøbing» til «Engbyen - Ringkøbing». E.ON's liste og roamingkortet har begge 8 udtag og navnet Engbyen.
+- **Ladere (4 afgjort som uafklarede i `LADER_KENDT`):** Ionity Aarup og Nørresundby (Ionitys liste 12 stik,
+  roamingkortet 6 udtag), Clever Bilka Slagelse (kun Clevers feed siger 14; Electromaps' 14 stik er AC) og E.ON
+  Davidsen Blokhus (kun E.ON's liste siger 4). Rapporten skriver dem nu som KENDT med grunden. Posten skal fjernes,
+  når en anden kilde bekræfter operatørens tal.
+- **Bilforhandlere (5 rettet):**
+  - «Mercedes-Benz CPH Herlev», Dynamovej 7, Søborg -> Van Mossel Søborg (mærke Van Mossel, som gruppens tre andre
+    rækker). Kilder: Van Mossels egen side og CVR.
+  - «Citroën», Frederikshavnsvej 68, Hjørring -> Hjørring Bilcenter (mærke Uggerhøj). Uggerhøjs side siger «nye
+    Leapmotor og brugte biler», og CVR har enheden «Hjørring Bilcenter» fra 2023. Det er ikke en Citroën-forhandler.
+  - Globus Biler A/S er flyttet fra Navervej 4 til Håndværkervej 8C, Silkeborg, og står nu under eget navn. Kilder:
+    Bilbasen (intet mærke) og CVR. På Navervej 4 har CVR Via Biler fra 01-11-2026 og aldrig haft Globus.
+  - De to rækker, der bare hed «Zeekr», hedder nu Zeekr Odense (Via Biler, Rødegårdsvej 209B; Via Bilers side og
+    CVR) og Zeekr Aalborg (Pedersen & Nielsen, Gasværksvej 2; Zeekrs pressemeddelelse og CVR fra 01-02-2026).
+- **Bekræftet uden ændring:** Bayern AutoGroup Holstebro (BMW). Bilbasens BMW-forhandlerside og CVR's P-enhed
+  «Bayern AutoGroup Holstebro» (P 1029997434) bekræfter den. CVR har enheden på Jens Baggesens Vej 3, Bilbasen på 5-7,
+  så husnummeret er ikke ændret.
+- **Stadig åbne (ingen anden positiv kilde):**
+  - Svane Hjørring: CVR-enheden på Farøvej 1C ophørte 16-06-2026, men kædens liste havde butikken til november.
+  - Sports World Valby: CVR-enheden er aktiv.
+  - Matas Ugandavej: ophørsdatoen er 11-12-2026.
+  - Peugeot Frederikshavn: CVR siger aktiv; kun companydata.dk siger konkurs (svarer nu 403). Statstidendes og
+    Peugeots sider forbyder os i robots.txt.
+  - «Peugeot», Møllevej 2, Ringsted: Bilbasens side for Brian Madsen Ringsted er væk (302), Peugeots og Brian Madsens
+    sider forbyder os i robots.txt, og CVR har kun CarCare Freaks på adressen.
+- Kontrol: 470 tests på Python 3.12 og 3.9. Prøvekørsel af de fire ladehentere: ingen LADER ÆNDRET, og de fire
+  KENDT-linjer står med grund. Kvalitetskontrollen: 0 hårde fejl og 604 TJEK (606 før), ingen af dem på de
+  rettede rækker.
+
 ## 1. december 2026 (2) — en fejlet henter prøves igen, og en gentagen fejl står øverst
 
 Brugerens «gå i gang» efter gennemgangen af, hvorfor kørslen fejler hver uge: 8 af de 10 kørsler 30-09 til 30-11

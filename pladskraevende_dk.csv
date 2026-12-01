@@ -370,7 +370,6 @@ Carto,Carto A/S - Næstved,"Marinebuen 1B, 4700 Næstved",4700,Næstved,55.25248
 Centrum Biler,Centrum Biler Haderslev,"Klintevej 3, 6100 Haderslev",6100,Haderslev,55.236450,9.503996
 Christiansmindevej’s Plantecenter,Christiansmindevej’s Plantecenter,"Christiansmindevej 5, 8660 Skanderborg",8660,Skanderborg,56.047740,9.907409
 Citroën,Virum Auto,"Virumgårdsvej 6, 2830 Virum",2830,Virum,55.788273,12.477743
-Citroën,Citroën,"Frederikshavnsvej 68, 9800 Hjørring",9800,Hjørring,57.455631,10.010268
 Conradsen Biler,Conradsen Biler,"Nordre Ringvej 56, 5300 Kerteminde",5300,Kerteminde,55.456801,10.653335
 Cupra,Cupra Odense,"Middelfartvej 50, 5200 Odense V",5200,Odense V,55.393895,10.357224
 Cupra SEAT,Cupra SEAT Birkerød,"Bistrupvej 122, 3460 Birkerød",3460,Birkerød,55.827538,12.429572
@@ -536,6 +535,7 @@ Gartnergården,Gartnergården,"Odsherredvej 5, 4572 Nørre Asmindrup",4572,Nørr
 Gartneri Toftegaard,Gartneri Toftegaard,"Højskolevej 5, 4600 Køge",4600,Køge,55.406737,12.179860
 Gartneriet,Gartneriet,"Sønderbjerg 6, 7620 Lemvig",7620,Lemvig,56.540686,8.308033
 Gildberg,Gildberg A/S,"Gammel Christiansfeldvej 74, 6100 Haderslev",6100,Haderslev,55.265947,9.495893
+Globus Biler,Globus Biler A/S,"Håndværkervej 8C, 8600 Silkeborg",8600,Silkeborg,56.184554,9.538342
 Green Garage,Green Garage,"Birkerød Kongevej 74, 3460 Birkerød",3460,Birkerød,55.842291,12.438217
 Grenaa Bil-Center,Grenaa Bil-Center A/S,"Fasanvej 40, 8500 Grenaa",8500,Grenaa,56.406213,10.876145
 Grome Auto,Grome Auto,"Hvedemarken 16, 3520 Farum",3520,Farum,55.817603,12.375068
@@ -923,7 +923,6 @@ Mazda,MATCHBILER A/S,"Fabrikvej 16, 8260 Viby J",8260,Viby J,56.111332,10.136424
 Mehlsen Automobiler,Mehlsen Automobiler A/S,"Assensvej 1, 5672 Broby",5672,Broby,55.253475,10.238829
 Meiniche,Meiniche A/S,"Jens Baggesens Vej 5, 7500 Holstebro",7500,Holstebro,56.371109,8.627211
 Meng Biler,Meng Biler ApS,"Erritsø Møllebanke 4, 7000 Fredericia",7000,Fredericia,55.543741,9.689757
-Mercedes-Benz,Mercedes-Benz CPH Herlev,"Dynamovej 7, 2860 Søborg",2860,Søborg,55.731781,12.462832
 Mercedes-Benz,Starmark,"Københavnsvej 277, 4000 Roskilde",4000,Roskilde,55.644834,12.140028
 Mercedes-Benz,Lemvig Autoteknik A/S,"Industrivej 28, 7620 Lemvig",7620,Lemvig,56.542804,8.293889
 Mercedes-Benz,Viborg Autogård,"Lundvej 28B, 8800 Viborg",8800,Viborg,56.462555,9.373696
@@ -933,7 +932,6 @@ Midtjydsk Gartnerhal,Midtjydsk Gartnerhal,"Ringkøbingvej 116, 7400 Herning",740
 Midtjysk Bilhus,Midtjysk Bilhus,"Måbjerg Skolevej 21, 7500 Holstebro",7500,Holstebro,56.385860,8.619096
 Mini-corner Automobiler,Mini-corner Automobiler,"Grøndals Parkvej 104B, 2720 Vanløse",2720,Vanløse,55.684245,12.493865
 Mitsubishi,Hindsgaul Biler A/S,"Fynsvej 15, 5500 Middelfart",5500,Middelfart,55.503490,9.757123
-Mitsubishi,Globus Biler A/S,"Navervej 4, 8600 Silkeborg",8600,Silkeborg,56.183026,9.535950
 Moesgård Havecenter,Moesgård Havecenter,"Moesgård Allé 4A, 8320 Mårslet",8320,Mårslet,56.082900,10.210340
 Mogens Christensen,Mogens Christensen Viborg A/S,"Marsk Stigs Vej 3, 8800 Viborg",8800,Viborg,56.444211,9.392531
 Mogens Planteskole,Mogens Planteskole,"Holstebrovej 41, 6950 Ringkøbing",6950,Ringkøbing,56.110393,8.259955
@@ -1415,6 +1413,7 @@ Uggerhøj,Uggerhøj Aarhus A/S,"Slet Parkvej 2, 8310 Tranbjerg J",8310,Tranbjerg
 Uggerhøj,Uggerhøj Horsens A/S,"Høegh Guldbergs Gade 46, 8700 Horsens",8700,Horsens,55.851258,9.847132
 Uggerhøj,Uggerhøj A/S,"Enggårdsgade 74, 9000 Aalborg",9000,Aalborg,57.025097,9.915563
 Uggerhøj,Uggerhøj Brønderslev A/S,"Østergade 64, 9700 Brønderslev",9700,Brønderslev,57.263212,9.952017
+Uggerhøj,Hjørring Bilcenter,"Frederikshavnsvej 68, 9800 Hjørring",9800,Hjørring,57.455631,10.010268
 Uggerhøj,Uggerhøj Hjørring A/S,"Frederikshavnsvej 5, 9800 Hjørring",9800,Hjørring,57.456165,9.999898
 Uggerhøj,Uggerhøj A/S Frederikshavn,"Søndergade 244, 9900 Frederikshavn",9900,Frederikshavn,57.419654,10.521716
 Uni-Safe,Uni-Safe,"Valseholmen 15, 2650 Hvidovre",2650,Hvidovre,55.610799,12.474405
@@ -1425,6 +1424,7 @@ Vadum Havecenter,Vadum Havecenter,"Vadum Kirkevej 63, 9430 Vadum",9430,Vadum,57.
 Valby Auto,Valby Auto,"Folehaven 106A, 2500 Valby",2500,Valby,55.652359,12.495331
 Van Mossel,Van Mossel København,"Sydhavnsgade 16, 2450 København SV",2450,København SV,55.649975,12.538991
 Van Mossel,Van Mossel Greve,"Ventrupparken 12, 2670 Greve",2670,Greve,55.589281,12.266927
+Van Mossel,Van Mossel Søborg,"Dynamovej 7, 2860 Søborg",2860,Søborg,55.731781,12.462832
 Van Mossel,Van Mossel Hørsholm,"Ådalsvej 54, 2970 Hørsholm",2970,Hørsholm,55.900880,12.482812
 Vangskov Biler,Vangskov Biler A/S,"Sydvestvej 121, 2600 Glostrup",2600,Glostrup,55.660928,12.372942
 Varde Have og Skovmaskiner,Varde Have og Skovmaskiner,"Tømrervej 30, 6800 Varde",6800,Varde,55.603568,8.500442
@@ -1583,8 +1583,8 @@ XL-BYG,XL-BYG Elling Tømmerhandel A/S,"Tuenvej 7B, Elling, 9900 Frederikshavn",
 XL-BYG,XL-BYG Læsø Tømmerhandel A/S,"Vesterø Havnegade 70, 9940 Læsø",9940,Læsø,57.286355,10.927781
 Xpeng,Xpeng Motors Denmark Aps,"Lodbrogsvej 4A, 3400 Hillerød",3400,Hillerød,55.928216,12.266240
 Xpeng,Xpeng,"Ullerupdalvej 243, 7000 Fredericia",7000,Fredericia,55.569720,9.713030
-Zeekr,Zeekr,"Rødegårdsvej 209B, 5230 Odense M",5230,Odense M,55.379516,10.422070
-Zeekr,Zeekr,"Gasværksvej 2, 9000 Aalborg",9000,Aalborg,57.047060,9.946331
+Zeekr,Zeekr Odense,"Rødegårdsvej 209B, 5230 Odense M",5230,Odense M,55.379516,10.422070
+Zeekr,Zeekr Aalborg,"Gasværksvej 2, 9000 Aalborg",9000,Aalborg,57.047060,9.946331
 Zisko Automobiler,Zisko Automobiler ApS,"Mådevej 19B, 6700 Esbjerg",6700,Esbjerg,55.461859,8.484389
 autoMUS,autoMUS ApS,"Fabriksvej 3D, 7441 Bording",7441,Bording,56.141331,9.271606
 autobasen,autobasen,"Brunagervej 7, 8361 Hasselager",8361,Hasselager,56.102436,10.075108

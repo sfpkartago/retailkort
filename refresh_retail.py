@@ -194,6 +194,20 @@ UDELADT_NAVN = {
 # (OK Galten 4 -> 8 og OK Kongens Lyngby Syd 4 -> 6 stod her til 13-10-2026; siden taeller ok_chargers kun
 # udtag, hvis effekt er bevist i OK's egne EVSE'er i roamingkortet, saa de to melder ikke laengere noget.)
 LADER_KENDT = {
+    # De aabne ladepunkter fra koerslen 30-11-2026 (gennemgaaet 01-12-2026): kun én kilde, eller kilderne er uenige.
+    # Fjern posten, naar en anden kilde bekraefter operatoerens tal (ret saa raekken), eller naar tallet aendres igen.
+    ('Ionity', 'IONITY Aarup', 'ladepunkter', '12'):
+        "Ionitys mapdata 12 stik (connectors400kw 12); Q8Truck's roamingkort har 'IONITY Aarup HYC400 #2' med 6 "
+        "EVSE'er à 400 kW, vi 6 - uafklaret (01-12-2026)",
+    ('Ionity', 'IONITY Nørresundby', 'ladepunkter', '12'):
+        "Ionitys mapdata 12 stik (10 x 400 + 2 x 350); Q8Truck's roamingkort har 'IONITY Nørresundby - CCS #02' med 6 "
+        "EVSE'er (4 x 400 + 2 x 350), vi 6 - uafklaret (01-12-2026)",
+    ('Clever', 'Lynladeplads Bilka - Slagelse', 'ladepunkter', '14'):
+        "kun Clevers feed siger 14 (vi 12); Clever staar ikke i roamingkortet, og Electromaps' 'Bilka - Slagelse' "
+        "(14 stik, 0 hurtige, opdateret 23-07-2025) er AC - uafklaret (01-12-2026)",
+    ('E.ON', 'Davidsen - Blokhus', 'ladepunkter', '4'):
+        "kun E.ON's stationsliste siger 4 (vi 2); anlaegget staar ikke i roamingkortet, og ingen anden kilde er "
+        "fundet - uafklaret (01-12-2026)",
     ('Clever', 'Lynladestation Brønshøj', 'kW', '350'):
         "ét af 8 udtag (DK*CLE*E151056*1) staar med 350 i Clevers feed, tvillingeudtaget paa samme "
         "lader med 300; Clevers egen tekst for anlaegget siger 'max-effekt paa 300 kW' pr. lader (live og "
