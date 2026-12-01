@@ -1,5 +1,21 @@
 # Refresh-log
 
+## 1. december 2026 (5) — de to Peugeot-rækker fjernet
+
+Brugerens «gør det for mig». Virk (403) og peugeot.dk (robots.txt) er stadig spærret for os, men ownr.dk og
+forretningernes egne sider kan læses (batch uge49b_peugeot_batch.json i arbejdsmappen).
+- **Peugeot Frederikshavn, Hjørringvej 158:** fjernet. ownr.dk har Martin Jespersen & Søn Automobiler A/S med
+  «Status: UNDER KONKURS» fra 30-09-2025 og Statstidendes indkaldelse til fordringsprøvelse 31-01-2026. Uggerhøjs egen
+  side viser Peugeot i Frederikshavn hos Uggerhøj, Søndergade 244-250 (egen række). Datafordelerens CVR viser kun
+  livscyklussen («aktiv»), ikke konkursen.
+- **«Peugeot», Møllevej 2, Ringsted:** fjernet. CarCare Freaks' egen side har en bilplejebutik på Møllevej 2, og CVR
+  har CarCare Freaks dér fra 01-08-2024. Peugeot-selskabet (Brian Madsen Ringsted ApS, tidligere Peugeot Ringsted
+  ApS) har kun en enhed i Slagelse og havde 0,04 årsværk i januar 2024. Bilbasen har fjernet forhandlersiden.
+  CarCare Freaks er ikke en bilforhandler og er ikke tilføjet.
+- Til senere: «Knud Uggerhøj A/S» (Søndergade 246) står 37 m fra «Uggerhøj A/S Frederikshavn» (Søndergade 244), og
+  Uggerhøj samler sine mærker på Søndergade 244-250. Det kan være en dublet.
+- Kontrol: 470 tests på Python 3.12 og 3.9; kvalitetskontrollen 0 hårde fejl.
+
 ## 1. december 2026 (4) — Sports Worlds gamle navn i ugens gennemgang; de sidste åbne punkter venter på kilder
 
 Brugerens «gør det du anbefaler»: ingen undtagelser fra reglen om to kilder. Data er uændret.
