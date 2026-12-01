@@ -1829,6 +1829,25 @@ class TestRefreshRetailMain(unittest.TestCase):
                            kendt={('Netto', 'Netto Svinninge'): 'testgrund A'})
         self.assertEqual([l.split()[0] for l in self.linjer(ud, 'KENDT UBRUGT')], ['netto'], ud)
 
+    def test_kendt_ubrugt_naevner_henteren_der_sammenlignede_raekken(self):
+        """Proevekoerslen 01-12-2026 skrev igen 'norlys_lastbil' ved Norlys-bilraekken McDonald's - Vejlevej: begge
+        Norlys-hentere sammenligner maerket, og lastbilhenteren koerer foerst. Linjen naevner henteren, der holdt netop
+        den raekke op mod kilden; for en lastbilraekke er det lastbilhenteren."""
+        bil = lader('Norlys', 'Norlys Korsør', 'Korsørvej 1', '4220', 'Korsør', 300, 'CCS', 6, KORSOER)
+        bil2 = lader('Norlys', 'Norlys Køge', 'Køgevej 1', '4600', 'Køge', 300, 'CCS', 6, KOEGE)
+        truck = lader('Norlys', 'Norlys Aarup Truck', 'Aarupvej 1', '5560', 'Aarup', 400, 'CCS', 2, AARUP, 'ja')
+        for bilhenter in ('norlys_bil', 'norlys_bil2'):      # anden koersel: intet husket fra den foerste
+            with self.subTest(bilhenter):
+                kaeder = [('norlys_lastbil', henter(som_kilde(truck))),
+                          (bilhenter, henter(som_kilde(bil), som_kilde(bil2)))]
+                rc, ud = self.koer({LADE: [bil, bil2, truck]}, kaeder, apply=False, lade={'norlys_lastbil', bilhenter},
+                                   ejer={'norlys_lastbil': ['Norlys'], bilhenter: ['Norlys']},
+                                   en_halvdel={'norlys_lastbil': 'lastbil', bilhenter: 'bil'},
+                                   kendt={('Norlys', 'Norlys Korsør'): 'testgrund A',
+                                          ('Norlys', 'Norlys Aarup Truck'): 'testgrund B'})
+                hvem = {l.split('Norlys: ')[1].split(' —')[0]: l.split()[0] for l in self.linjer(ud, 'KENDT UBRUGT')}
+                self.assertEqual(hvem, {'Norlys Korsør': bilhenter, 'Norlys Aarup Truck': 'norlys_lastbil'}, ud)
+
     def test_kendt_ubrugt_meldes_ikke_naar_henteren_fejlede_eller_maerket_ikke_sammenlignes(self):
         filer, _, _ = self._netto()
         def nede():

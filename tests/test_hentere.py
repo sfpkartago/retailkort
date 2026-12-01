@@ -1955,5 +1955,63 @@ class TestGasolineGrillMidlertidigtLukket(_Rent):
         self.assertNotIn('midlertidigt_lukket', ud['Gasoline Grill - Landgreven'])
 
 
+class TestLoevbjergKort(_Rent):
+    """30-11-2026: lovbjerg.dk droppede 'var locations'; hver butik er nu et kort med data-lat/-long, navn og
+    adresse - to gange hver. Centerbutikker har centernavnet paa sin egen linje foer gaden."""
+
+    def kort(self, navn, linjer, lat, lon):
+        adr = '<br />'.join(linjer[:-1]) + '<span class="mobile-sep">,</span><br> ' + linjer[-1]
+        return (f'<div class="item d-flex" data-search="{navn.lower()}" data-lat="{lat}" data-long="{lon}"> '
+                f'<div class="inner"><p class="text-bold">{navn} </p> <p class="address text-base mb-2"> {adr} </p> '
+                f'<div class="opening-hours text-base"> Åben: Man-søn: 8 - 21</div></div></div>')
+
+    def test_kortene_laeses_og_dubletter_fjernes(self):
+        kort = [self.kort(f'Løvbjerg By{i}', [f'Gade {i}', f'{6000 + i} By{i}'], 55.0 + i / 10, 9.0) for i in range(12)]
+        kort.append(self.kort('Løvbjerg Tarup', ['Tarup Centret', 'Rugvang 36-38', '5210 Odense NV'], 55.40979, 10.33894))
+        h = '<div class="stores-grid">' + ''.join(kort) + ''.join(kort) + '</div>'
+        with mock.patch.object(RS, '_text', return_value=h):
+            raekker = RS.loevbjerg()
+        self.assertEqual(len(raekker), 13)                    # hvert kort staar to gange paa siden
+        ud = {r['name']: r for r in raekker}
+        t = ud['Løvbjerg Tarup']
+        self.assertEqual((t['street'], t['postnr'], t['by'], t['lat']), ('Rugvang 36-38', '5210', 'Odense NV', 55.40979))
+        self.assertEqual(ud['Løvbjerg By3']['street'], 'Gade 3')
+
+
+class TestKildefejlStavemaade(_Rent):
+    """Roamingkortet skiftede fra 'Faelledvej', 'Stejlhoj', 'Norre' til æøå (23-30/11-2026), og KILDEFEJL-posterne
+    holdt op med at ramme. En post rammer nu, uanset stavemaaden, og noeglen er postens egen (KILDEFEJL UBRUGT)."""
+
+    def test_begge_stavemaader_rammer(self):
+        kf = {('Norlys', 'fælledvej 1'): {'_udelad': 'test'}, ('EWII', 'norre alle 12b'): {'street': 'Nørre Allé 12B'}}
+        with mock.patch.object(RS, 'KILDEFEJL', kf):
+            for b, gade, noegle in (('Norlys', 'Faelledvej 1', ('Norlys', 'fælledvej 1')),
+                                    ('Norlys', 'Fælledvej  1', ('Norlys', 'fælledvej 1')),
+                                    ('EWII', 'Nørre Alle 12B', ('EWII', 'norre alle 12b')),
+                                    ('EWII', 'Noerre Alle 12B', ('EWII', 'norre alle 12b'))):
+                self.assertEqual(RS._kfnoegle({'brand': b, 'street': gade}), noegle)
+            self.assertEqual(RS._kfnoegle({'brand': 'Norlys', 'street': 'Fælledvej 2'}), ('Norlys', 'fælledvej 2'))
+            RS.KILDEFEJL_RAMT.clear()
+            ud = RS._ret_kildefejl([{'brand': 'EWII', 'street': 'Nørre Alle 12B', 'lat': 55.27, 'lon': 9.9}])
+            self.assertEqual(ud[0]['street'], 'Nørre Allé 12B')
+            self.assertIn(('EWII', 'norre alle 12b'), RS.KILDEFEJL_RAMT)
+
+    def test_aa_som_a(self):
+        """01-12-2026 skrev roamingkortet 'Jaegergardsgade 118' (å som a) for posten 'jægergårdsgade 118'."""
+        kf = {('Norlys', 'jægergårdsgade 118'): {'_udelad': 'test'}}
+        with mock.patch.object(RS, 'KILDEFEJL', kf):
+            for gade in ('Jaegergardsgade 118', 'Jaegergaardsgade 118', 'Jægergårdsgade 118', 'JÆGERGÅRDSGADE 118'):
+                self.assertEqual(RS._kfnoegle({'brand': 'Norlys', 'street': gade}), ('Norlys', 'jægergårdsgade 118'),
+                                 gade)
+            self.assertEqual(RS._kfnoegle({'brand': 'Norlys', 'street': 'Jaegergardsgade 119'}),
+                             ('Norlys', 'jaegergardsgade 119'))
+            self.assertEqual(RS._kfnoegle({'brand': 'EWII', 'street': 'Jaegergardsgade 118'}),
+                             ('EWII', 'jaegergardsgade 118'))       # kun samme maerke
+
+    def test_ingen_noegler_falder_sammen(self):
+        c = collections.Counter((b, RS._kf_norm(g)) for b, g in RS.KILDEFEJL)
+        self.assertEqual([k for k, n in c.items() if n > 1], [])
+
+
 if __name__ == '__main__':
     unittest.main()

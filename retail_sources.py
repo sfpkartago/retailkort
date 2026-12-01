@@ -58,6 +58,7 @@ import concurrent.futures as _cf
 import time
 import gzip
 import html as _html
+import unicodedata
 import json
 import re
 import urllib.parse
@@ -667,8 +668,31 @@ KILDEFEJL.update({
 })
 
 
+_KF_TRANSLIT = str.maketrans({'æ': 'ae', 'ø': 'o', 'å': 'a', 'é': 'e', 'ä': 'ae', 'ö': 'o', 'ü': 'u'})
+_KF_INDEKS = {}
+
+
+def _kf_norm(gade):
+    """Gadetekst uden stavemaade: 'Fælledvej 1' og 'Faelledvej 1' -> 'faelledvej 1'; 'Nørre Allé' og 'Noerre Alle' ->
+    'norre alle'; 'Jægergårdsgade', 'Jaegergaardsgade' og 'Jaegergardsgade' (roamingkortet 01-12-2026) ->
+    'jaegergardsgade'. å skrives baade 'aa' og 'a', ø baade 'oe' og 'o'."""
+    g = ' '.join(unicodedata.normalize('NFC', gade or '').lower().translate(_KF_TRANSLIT).split())
+    return g.replace('aa', 'a').replace('oe', 'o')
+
+
 def _kfnoegle(r):
-    return (r.get('brand'), ' '.join((r.get('street') or '').lower().split()))
+    """(maerke, gadetekst), som noeglen i KILDEFEJL er skrevet. Q8Truck's roamingkort skiftede stavemaade fire gange
+    paa to uger ('Norre', 'Stejlhoj', 'Lykkebaekvej', 'Faelledvej' 17-11 -> med æøå 23-30/11-2026), og hver gang
+    ramte posten intet, og kørslen lyste roedt. En post rammer nu, uanset om kilden staver med æøå eller ae/o/aa."""
+    b, g = r.get('brand'), ' '.join((r.get('street') or '').lower().split())
+    if (b, g) in KILDEFEJL:
+        return (b, g)
+    noegle = (id(KILDEFEJL), len(KILDEFEJL))
+    if _KF_INDEKS.get('noegle') != noegle:
+        _KF_INDEKS.clear()
+        _KF_INDEKS['noegle'] = noegle
+        _KF_INDEKS['idx'] = {(kb, _kf_norm(kg)): (kb, kg) for kb, kg in KILDEFEJL}
+    return _KF_INDEKS['idx'].get((b, _kf_norm(g)), (b, g))
 
 
 # Hvilke maerker _ret_kildefejl er kaldt for, og hvilke noegler der ramte (20-10-2026). refresh_retail nulstiller dem
@@ -1132,6 +1156,32 @@ def loevbjerg():
     `var locations = [...]` paa /butikker-aabningstider (Drupal-site, ingen API).
     Felterne heder lat/long (ikke lon!) og er TEKST. Forventet: 18."""
     h = _text('https://www.lovbjerg.dk/butikker-aabningstider', 60)
+    # 30-11-2026: siden er lagt om, og 'var locations' er vaek (henteren fejlede: substring not found). Hver butik
+    # staar nu som et kort: <div class="item ..." data-lat=".." data-long=".."> med navnet i <p class="text-bold"> og
+    # adressen i <p class="address ...">gade<br>postnr by</p> - 36 kort for 18 butikker (hvert kort staar to gange).
+    if 'var locations' not in h:
+        out, set_ = [], set()
+        for la, lo, blok in re.findall(r'<div class="item[^"]*"[^>]*?data-lat="([^"]+)"\s+data-long="([^"]+)"[^>]*>'
+                                       r'(.*?)<div class="opening-hours', h, re.S):
+            navn = re.search(r'<p class="text-bold">(.*?)</p>', blok, re.S)
+            adr = re.search(r'<p class="address[^"]*">(.*?)</p>', blok, re.S)
+            if not (navn and adr):
+                continue
+            linjer = [_ren(_html.unescape(re.sub(r'<[^>]+>', ' ', x))) for x in re.split(r'<br\s*/?>', adr.group(1))]
+            linjer = [x.strip(' ,') for x in linjer if x.strip(' ,')]
+            m = re.match(r'^(\d{4})\s+(.+)$', linjer[-1]) if linjer else None
+            # Centerbutikker har centernavnet paa sin egen linje ('Tarup Centret' / 'Rugvang 36-38' / '5210 Odense NV'):
+            # gaden er linjen foer postnummeret, som i den gamle liste.
+            gade = linjer[-2] if len(linjer) >= 2 else ''
+            post = {'brand': 'Løvbjerg', 'name': _ren(_html.unescape(navn.group(1))), 'street': gade,
+                    'postnr': m.group(1) if m else '', 'by': m.group(2) if m else '', 'lat': _f(la), 'lon': _f(lo)}
+            k = (post['name'], post['street'])
+            if k not in set_:
+                set_.add(k)
+                out.append(post)
+        if not 12 <= len(out) <= 30:
+            raise RuntimeError(f'loevbjerg: {len(out)} butikker (forventet ~18) - siden er lagt om igen')
+        return out
     i = h.index('[', h.index('var locations'))
     arr = json.loads(_balanced(h, i, '[', ']'))
     # address har ved centerbutikker centernavnet paa sin egen linje: "Tarup Centret
@@ -7926,7 +7976,7 @@ KILDEFEJL.update({
     ('Norlys', 'fjordvej 15'): {'_udelad': _ROAMING_UAFKLARET},           # 1A-4388030, Nykøbing F, 2 x 300
     ('Norlys', 'lykkebækvej 1'): {'_udelad': _ROAMING_UAFKLARET},        # 1A-4388023, Køge, 2 x 300
     ('Norlys', 'ingerslevs boulevard 3'): {'_udelad': _ROAMING_UAFKLARET},  # 1A-6020933, Aarhus C, 6 x 300
-    ('Norlys', 'faelledvej 1'): {'_udelad': _ROAMING_UAFKLARET},          # 1B-4388028, Slagelse, 2 x 300
+    ('Norlys', 'fælledvej 1'): {'_udelad': _ROAMING_UAFKLARET},           # 1B-4388028, Slagelse, 2 x 300 ('Faelledvej' til 23-11-2026)
     ('Norlys', 'jægergårdsgade 118'): {'_udelad': _ROAMING_UAFKLARET},    # Aarhus C, 4 x 300
     # Randers Storcenter (8 x 300) og Baltivej 12, Nørre Alslev (4 x 300) ligger 120 og 58 m fra Clevers anlaeg samme
     # sted; om det er Norlys-udtag paa samme plads eller roaming-skygger, viser ingen anden kilde.
@@ -7938,7 +7988,8 @@ KILDEFEJL.update({
     # Kilden stavede vejen 'Norre Alle 12B' 17-11-2026 og 'Nørre Alle 12B' 24-11-2026 (KILDEFEJL UBRUGT 23-11).
     ('EWII', 'nørre alle 12b'): {'_udelad': "'Oil - Assens': 17-11-2026 2 x CHAdeMO 400 kW og 2 'Unknown', 24-11-2026 "
                                             "4 x CCS 400 kW i roamingkortet - kun roamingkortet; ingen anden kilde"},
-    ('EWII', 'lufthavnsboulevarden'): {'_udelad': "'Supportbygningen' i Københavns Lufthavn (2 x 400): adgangen er "
+    # Kilden skrev 'Lufthavnsboulevarden' 17-11 og 'Lufthavnsboulevarden 0' 01-12-2026 (KILDEFEJL UBRUGT).
+    ('EWII', 'lufthavnsboulevarden 0'): {'_udelad': "'Supportbygningen' i Københavns Lufthavn (2 x 400): adgangen er "
                                                   "ukendt; ingen anden kilde (17-11-2026)"},
     ('EWII', 'handlingsvej øst'): {'_udelad': "'C36', Handlingsvej Øst i lufthavnens område (2 x 300): adgangen er "
                                               "ukendt; ingen anden kilde (17-11-2026)"},
@@ -9221,6 +9272,26 @@ SVANE_ROD = 'https://svanekoekkenet.dk'
 SVANE_FORVENTET = (22, 36)         # 17-11-2026: 28
 
 
+def _tcm_kort(h, brand):
+    """TCM Groups butiksoversigt (Svane 23-11-2026, Nettoline 30-11-2026): et kort pr. butik med navn og adresse
+    ('Fiskene 29, 9200 Aalborg'; 'Langgade 17, Hollands Gaard, 4800 Nykøbing Falster'). Gaden er det foerste led med
+    et husnummer; butikker uden dansk postnummer (Tórshavn '100', Kópavogur '201') udelades. [] uden kort."""
+    out = []
+    for n, a in re.findall(r'class="ui-store-card__name"[^>]*>(.*?)</span>\s*<span class="ui-store-card__address"[^>]*>'
+                           r'(.*?)</span>', h, re.S):
+        n, a = _ren(_html.unescape(re.sub(r'<[^>]+>', ' ', n))), _ren(_html.unescape(re.sub(r'<[^>]+>', ' ', a)))
+        led = [x.strip() for x in a.split(',') if x.strip()]
+        m = re.match(r'^(\d{3,4})\s+(\S.*)$', led[-1]) if len(led) >= 2 else None
+        if not m:
+            raise ValueError(f'{brand}: adressen {a!r} paa kortet for {n!r} kan ikke laeses')
+        if len(m.group(1)) != 4:
+            continue                                  # Faeroeerne, Island
+        gade = next((x for x in led[:-1] if re.search(r'\d', x)), led[0])
+        out.append({'brand': brand, 'name': n, 'street': gade, 'postnr': m.group(1), 'by': m.group(2),
+                    'lat': None, 'lon': None})
+    return out
+
+
 def svane():
     """Svane Køkkenet: butikssiderne under /butikker/<landsdel>/<by> (linket fra find-butik). Adressen staar under
     'Adresse' ('Svane Køkkenet Aalborg / Fiskene 29, City Syd / 9200 Aalborg') eller, paa seks sider, under 'Kontakt'
@@ -9229,17 +9300,8 @@ def svane():
     har nu et kort pr. butik med navn og adresse ('Svane Køkkenet Aalborg' / 'Fiskene 29, 9200 Aalborg'; 27 kort
     24-11-2026). Kortene bruges; butikssiderne kun, hvis kortene forsvinder igen."""
     h = _text(SVANE_URL)
-    kort = re.findall(r'class="ui-store-card__name"[^>]*>(.*?)</span>\s*<span class="ui-store-card__address"[^>]*>'
-                      r'(.*?)</span>', h, re.S)
-    if kort:
-        out = []
-        for n, a in kort:
-            n, a = _ren(_html.unescape(re.sub(r'<[^>]+>', ' ', n))), _ren(_html.unescape(re.sub(r'<[^>]+>', ' ', a)))
-            m = re.match(r'^(.*\S),\s*(\d{4})\s+(\S.*)$', a)
-            if not m:
-                raise ValueError(f'svane: adressen {a!r} paa kortet for {n!r} kan ikke laeses')
-            out.append({'brand': 'Svane Køkkenet', 'name': n, 'street': m.group(1), 'postnr': m.group(2),
-                        'by': m.group(3), 'lat': None, 'lon': None})
+    out = _tcm_kort(h, 'Svane Køkkenet')
+    if out:
         return _ret_kildefejl(_med_dar_punkt(_forventet('svane', out, SVANE_FORVENTET), 'svane'))
     links = sorted(set(re.findall(r'href="(/butikker/[a-z-]+/[a-z0-9-]+)"', h)))
 
@@ -9265,6 +9327,11 @@ def nettoline():
     'ADRESSE'. Udkommenterede forhandlere (Nyborg 17-11-2026) og forhandlere uden dansk postnummer (Færøerne,
     Island) kommer ikke med. Ingen koordinater i kilden: DAR-opslag."""
     h = re.sub(r'<!--.*?-->', ' ', _text(NETTOLINE_URL), flags=re.S)
+    # 30-11-2026 flyttede Nettoline til TCM Groups platform (som Svane 23-11): kortene paa oversigten har navn og
+    # adresse; 29 kort = 27 danske + Tórshavn og Kópavogur, som _tcm_kort udelader. Den gamle side kun som reserve.
+    out = _tcm_kort(h, 'Nettoline')
+    if out:
+        return _ret_kildefejl(_med_dar_punkt(_forventet('nettoline', out, NETTOLINE_FORVENTET), 'nettoline'))
     i, j = h.find('BUTIKSOVERSIGT'), h.find('FIND DIN LOKALE')
     if i < 0 or j < i:
         raise RuntimeError('nettoline: forhandleroversigten er ikke fundet - siden er lagt om')

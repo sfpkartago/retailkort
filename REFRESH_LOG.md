@@ -1,5 +1,33 @@
 # Refresh-log
 
+## 1. december 2026 — Løvbjerg og Nettoline henter igen; undtagelserne tåler roamingkortets stavemåder
+
+Mandagens kørsel 30-11 havde tre hentere med fejl og én undtagelse, der ikke ramte noget. Data er uændret.
+- **Løvbjerg** har lagt butikssiden om (`var locations` er væk: «substring not found»). Henteren læser nu kortene på
+  siden: navn, gade, postnummer og nål. Hvert kort står to gange, så dubletter fjernes. For en butik i et center er
+  gaden linjen før postnummeret, ikke centernavnet. Live: 18 butikker.
+- **Nettoline** er flyttet over på TCM Groups platform, som Svane flyttede til 23-11. Begge hentere læser nu kortene
+  med den samme parser (`_tcm_kort`). Gaden er det første led med et husnummer («Langgade 17, Hollands Gaard»).
+  Butikkerne i Tórshavn og Kópavogur udelades. Live: 27 danske butikker.
+- **PowerGo** gav 0 markører én gang; prøvekørslen dagen efter var normal (som 24-11 for PowerGo og AmpGo).
+- **Undtagelserne og stavemåden:** roamingkortet har på to uger skrevet de samme gader på fire måder («Faelledvej»
+  → «Fælledvej», «Jægergårdsgade» → «Jaegergardsgade», «Lufthavnsboulevarden» → «… 0»). Hver gang ramte posten i
+  `retail_sources.KILDEFEJL` intet, og kørslen lyste rødt. En post rammer nu uanset stavemåden: æ/ae, ø/oe/o,
+  å/aa/a og é/e regnes for ens, men kun inden for samme mærke, og ingen to poster falder sammen (en test låser
+  det). Lufthavnsboulevarden har fået et husnummer, og nøglen er rettet til det.
+- **Forældet undtagelse:** Norlys' «McDonald's - Vejlevej, Fredericia» står på roamingkortet igen (Vejlevej 22,
+  4 udtag à 400 kW), så posten i `KENDT_UDEN_KILDE` er fjernet. README-tallene er opdateret (840 af 858 rækker
+  holdes op mod en kilde).
+- **KENDT UBRUGT** nævner nu den henter, der holdt netop den række op mod kilden. Før nævnte den den første henter
+  med mærket, dvs. `norlys_lastbil` ved en Norlys-bilrække.
+- **De nye mulige lukninger fra 30-11 er gået igennem, og ingen fjernes.** 365discount Svenstrup og Synoptik Bryggen er
+  aktive i CVR. Sports World Valby: kædens side har tomme åbningstider, men CVR har en aktiv enhed på Valby
+  Torvegade 13. Svane Hjørring: selskabets eneste P-enhed ligger i Holstebro, og på Farøvej 1C er der kun en
+  ophørt enhed. Kun én kilde, så rækken bliver, til der er en kilde mere. OK Aarup: kun fravær. Norlys' liste over
+  mulige lukninger skifter fra uge til uge, i takt med at roamingkortet skifter (fravær, ikke en kilde).
+- Kontrol: 456 tests på Python 3.12 og 3.9; 17 af 17 mutanter fanget (11 + 6); fuld prøvekørsel uden fejlede
+  hentere, og igen af de seks berørte hentere uden KILDEFEJL UBRUGT og KENDT UBRUGT.
+
 ## 24. november 2026 (3) — fem kodeopgaver fra de åbne punkter, og IKEA henter igen
 
 Brugerens «gå i gang» med kodeopgaverne fra 20-10. Alle ændrer kun rapporten, varslet eller kortets farver, ikke data.

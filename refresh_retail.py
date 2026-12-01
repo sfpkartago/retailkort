@@ -272,9 +272,6 @@ KENDT_UDEN_KILDE = {
         "roamingkortet har bil- og lastbiludtagene i én lokation (Industrivej 20: 12 x 300, 1 x 200 og 2 x 400 kW), som "
         "holdes ude som lastbilanlægget; Norlys (via.ritzau 06-2026): 7 lynladere, 13 udtag. Vores 400 kW mod kortets "
         "300 kW er uafklaret (17-11-2026)",
-    ('Norlys', "McDonald's - Vejlevej, Fredericia"):
-        "ikke i roamingkortet, men Electromaps '1B-3677980', Vejlevej 22: 3 x CCS2 400 kW + 1 x CHAdeMO, 'publicly "
-        "accessible', opdateret 26-10-2025",
     # Bestseller-maerkernes egne lister mangler tre butikker, som CVR har som aktive (17-11-2026). Fjern posten, naar
     # CVR-enheden ophoerer (slet saa raekken), eller naar maerket viser butikken igen.
     ('Vero Moda', 'Vero Moda København NV'):
@@ -557,7 +554,10 @@ def _adr_noegle(gade, postnr):
 
 # Sporing for KENDT UBRUGT: noeglerne i KENDT_UDEN_KILDE, der blev brugt, og de maerker, hvis raekker blev holdt op
 # mod kilden i denne koersel. Nulstilles i main().
-KENDT_RAMT, KENDT_SAMMENLIGNET = set(), {}       # KENDT_SAMMENLIGNET: maerke -> den foerste henter, der sammenlignede
+KENDT_RAMT, KENDT_SAMMENLIGNET, KENDT_HENTER = set(), {}, {}
+# KENDT_SAMMENLIGNET: maerke -> den foerste henter, der sammenlignede; KENDT_HENTER: (maerke, Navn) -> henteren, der
+# sammenlignede netop den raekke i hovedloekken (proevekoerslen 01-12-2026 navngav lastbilhenteren ved en Norlys-
+# bilraekke). Bilmaerkerne har hver én henter (BIL_KAEDER), saa der er maerket nok.
 
 
 def _bil_tjek(navn, raa, plads):
@@ -654,7 +654,7 @@ def main(apply=False, fund_fil=None):
     fejlede = set()                       # hentere med mindst én fejl (n_fejl taeller linjerne)
     kf_kaldt, kf_ramt = {}, set()         # KILDEFEJL: maerke -> hentere, der anvendte posterne; noegler, der ramte
     kf_tvetydig = {}                      # KILDEFEJL-noegle -> henteren, hvor den ramte poster langt fra hinanden
-    KENDT_RAMT.clear(); KENDT_SAMMENLIGNET.clear()
+    KENDT_RAMT.clear(); KENDT_SAMMENLIGNET.clear(); KENDT_HENTER.clear()
 
     for navn, hent in KAEDER:
         stop_foer, omd_foer = len(RS.ROBOTS_STOP), len(RS.OMDIRIGERING_STOP)
@@ -863,6 +863,8 @@ def main(apply=False, fund_fil=None):
             kendt = [r for r in lukket if (_basis(maerke), r[1]) in KENDT_UDEN_KILDE]
             lukket = [r for r in lukket if (_basis(maerke), r[1]) not in KENDT_UDEN_KILDE]
             KENDT_SAMMENLIGNET.setdefault(_basis(maerke), navn)
+            for r in vore:
+                KENDT_HENTER.setdefault((_basis(maerke), r[1]), navn)
             KENDT_RAMT.update((_basis(maerke), r[1]) for r in kendt)
             for r in kendt:
                 linjer.append(f'  {navn:16} KENDT           {maerke}: {r[1][:30]} — '
@@ -1110,7 +1112,7 @@ def main(apply=False, fund_fil=None):
     usikre_k = usikre | {m for n in fejlede for m in BIL_KAEDER.get(n, ())}
     for b, rn in sorted(k for k in KENDT_UDEN_KILDE
                         if k[0] in KENDT_SAMMENLIGNET and k[0] not in usikre_k and k not in KENDT_RAMT):
-        linjer.append(f'  {KENDT_SAMMENLIGNET[b]:16} KENDT UBRUGT    {b}: {rn[:30]} — posten er ikke brugt i denne kørsel (kilden har '
+        linjer.append(f'  {KENDT_HENTER.get((b, rn), KENDT_SAMMENLIGNET[b]):16} KENDT UBRUGT    {b}: {rn[:30]} — posten er ikke brugt i denne kørsel (kilden har '
                       f'rækken igen, eller rækken er væk); fjern den i refresh_retail.KENDT_UDEN_KILDE'[:250])
     # KILDEFEJL TVETYDIG: noeglen ramte kildeposter mere end 1 km fra hinanden, saa posten blev ikke brugt (04-11-2026,
     # se retail_sources._ret_kildefejl). Varslet i workflowet lyser roedt paa linjen.

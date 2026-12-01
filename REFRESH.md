@@ -466,8 +466,11 @@ Reglerne kommer fra fejl, som reviews har fundet i vores egne rettelser (16.-20.
   `retail_sources.KILDEFEJL` ikke rammer noget længere, og OK_KILDEFEJL UBRUGT (24-11-2026) det samme for
   `refresh_data.OK_KILDEFEJL`. KENDT UBRUGT (24-11-2026) melder en afgjort undtagelse i
   `refresh_retail.KENDT_UDEN_KILDE`, som ikke blev brugt, skønt mærket blev sammenlignet: kilden har rækken igen,
-  eller rækken er væk. Alle tre lyser rødt i ugens varsel. Roamingkortet skiftede 23-24/11-2026 fra «Norre»,
-  «Stejlhoj» og «Lykkebaekvej» til danske bogstaver; nøglerne skal staves, som kilden staver lige nu.
+  eller rækken er væk. Alle tre lyser rødt i ugens varsel. Roamingkortet skifter stavemåde (23-30/11-2026 fra
+  «Norre», «Stejlhoj», «Faelledvej» til danske bogstaver, 01-12 «Jaegergardsgade» med å som a), så en
+  KILDEFEJL-nøgle rammer uanset stavemåden: æ/ae, ø/oe/o, å/aa/a og é/e regnes for ens inden for samme mærke
+  (`retail_sources._kfnoegle`). Et nyt husnummer («Lufthavnsboulevarden 0») er en anden gadetekst, og nøglen
+  skal rettes.
 - **Midlertidigt lukket er ikke en lukning** (24-11-2026): en kildepost med `midlertidigt_lukket` (Gasoline Grills
   «Temporarily closed») parres som normalt og meldes som MIDLERTIDIGT LUKKET; rækken bliver, og et nyt sted, der er
   lukket, tilføjes ikke. CVR-tjekket regner en P-enhed med en kommende ophørsdato som aktiv, til datoen er nået

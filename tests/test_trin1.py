@@ -156,6 +156,30 @@ class TestSvane(_Rent):
         self.assertEqual(ud['Svane Køkkenet Frederiksberg']['lat'], 55.675006)
 
 
+class TestNettolineKort(_Rent):
+    def test_tcm_kort_med_ekstra_led_og_udenlandske(self):
+        """30-11-2026: Nettoline flyttede til TCM Groups platform (som Svane). Gaden er det foerste led med et
+        husnummer; Tórshavn og Kópavogur (trecifrede postnumre) udelades."""
+        def kort(navn, adr):
+            return (f'<span class="ui-store-card__name" data-v-1>{navn}</span>'
+                    f'<span class="ui-store-card__address" data-v-1>{adr}</span>')
+        liste = (kort('Nettoline Sæby', 'Grønnegade 22, 9300 Sæby')
+                 + kort('Nettoline Nykøbing Falster', 'Langgade 17, Hollands Gaard, 4800 Nykøbing Falster')
+                 + kort('Nettoline Center', 'Bryggen, Søndertorv 2, 7100 Vejle')
+                 + kort('Nettoline Tórshavn', 'Hoyviksvegur 63, 100 Tórshavn')
+                 + kort('Nettoline Kopavogur', 'Askalind 3, 201 Kópavogur'))
+        dar = _dar({('Grønnegade 22', '9300'): (57.33, 10.52, 'Sæby'),
+                    ('Langgade 17', '4800'): (54.77, 11.87, 'Nykøbing F'),
+                    ('Søndertorv 2', '7100'): (55.70, 9.53, 'Vejle')})
+        with mock.patch.object(RS, '_text', new=_sider({RS.NETTOLINE_URL: liste})), \
+                mock.patch.object(RS, '_dar_adressepunkt', new=dar), mock.patch.object(RS, 'NETTOLINE_FORVENTET', (1, 5)):
+            ud = {r['name']: r for r in RS.nettoline()}
+        self.assertEqual(sorted(ud), ['Nettoline Center', 'Nettoline Nykøbing Falster', 'Nettoline Sæby'])
+        self.assertEqual(ud['Nettoline Center']['street'], 'Søndertorv 2')     # centernavnet foerst
+        self.assertEqual((ud['Nettoline Nykøbing Falster']['street'], ud['Nettoline Nykøbing Falster']['postnr']),
+                         ('Langgade 17', '4800'))
+
+
 class TestNettoline(_Rent):
     def test_udkommenteret_og_udenlandsk_forhandler_udelades(self):
         oversigt = ('<h3>BUTIKSOVERSIGT</h3><a href="/nettoline-saeby/">Nettoline Sæby</a>'
