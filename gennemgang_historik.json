@@ -1,4 +1,16 @@
 {
+ "cvr:uden-kilde|pladskraevende_dk.csv|Terminalen|Terminalen Amager A/S|Englandsvej 391, 2770 Kastrup": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
+ "cvr:uden-kilde|pladskraevende_dk.csv|Terminalen|Terminalen Birkerød A/S|Bistrupvej 126, 3460 Birkerød": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
+ "cvr:uden-kilde|pladskraevende_dk.csv|Terminalen|Terminalen Taastrup A/S|Øtoftegårdsvej 2, 2630 Taastrup": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
  "kæde:apoteker|dagligvarer_dk.csv|Apoteksudsalg|Svebølle Apoteksudsalg|Centret 4E, 4470 Svebølle": {
   "foerst": "2026-11-16",
   "sidst": "2026-11-18"
@@ -9,31 +21,43 @@
  },
  "kæde:coop|dagligvarer_dk.csv|Coop 365discount|365discount Ebeltoft|Kirkegårdsvej 1, 8400 Ebeltoft": {
   "foerst": "2026-10-26",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:coop|dagligvarer_dk.csv|Coop 365discount|365discount Svenstrup|Hobrovej 751, 9230 Svenstrup J": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:dagrofa|dagligvarer_dk.csv|Let-Køb|LETKØB Bedsted|Lundbyesvej 9, Bedsted, 6240 Løgumkloster": {
   "foerst": "2026-11-09",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:dagrofa|dagligvarer_dk.csv|Let-Køb|LETKØB Den Gl. Købmandsg.|Havnebyvej 211 -  Mølby, 6792 Rømø": {
   "foerst": "2026-11-09",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:dagrofa|dagligvarer_dk.csv|Let-Køb|LETKØB Ørting Handelspl.|Horsensvej 121 - Ørting, 8300 Odder": {
   "foerst": "2026-11-09",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:dagrofa|dagligvarer_dk.csv|Min Købmand|MIN KØBMAND Moseby|Bleggravsvej 34, Moseby, 9490 Pandrup": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:ewii|superladere_dk.csv|EWII|Rema 1000 - Jyllandsgade (Havneparken Vejle)|Jyllandsgade 6, 7100 Vejle": {
   "foerst": "2026-11-18",
   "sidst": "2026-11-30"
+ },
+ "kæde:fluegger|udvalgsvarer_dk.csv|Flügger|Flügger farver Bogense|Ømosevej 11, 5400 Bogense": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
+ "kæde:fluegger|udvalgsvarer_dk.csv|Flügger|Flügger farver Roslev|Hedegårdvej 1, 7870 Roslev": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
+ "kæde:fluegger|udvalgsvarer_dk.csv|Flügger|Flügger farver Skive, Resenvej|Resenvej 60E, 7800 Skive": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
  },
  "kæde:gasolinegrill|fastfood_kaeder_dk.csv|Gasoline Grill|Gasoline Grill - Broens Gadekøkken|Strandgade 95, 1401 København K": {
   "foerst": "2026-10-26",
@@ -41,11 +65,11 @@
  },
  "kæde:goon|tankstationer_dk.csv|Go'on|Go'on Herning|Rønnebærvej 7, 7400 Herning": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:matas|dagligvarer_dk.csv|Matas|Matas|Ugandavej 111, 2770 Kastrup": {
   "foerst": "2026-10-19",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:netto|dagligvarer_dk.csv|Netto|Netto Ryvangs Allé|Ryvangs Allé 87, 2900 Hellerup": {
   "foerst": "2026-10-26",
@@ -53,63 +77,75 @@
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Burger King|Skovsvinget 27, 5500 Middelfart": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Løvbjerg Struer|Søndergårdsvej 2, 7600 Struer": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|McDonald's - Hvidovre|Kettevej 3, 2650 Hvidovre": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|McDonald's - Korsør|Energivej 4, 4220 Korsør": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|McDonald's - Københavnsvej, Roskilde|Københavnsvej 118, 4000 Roskilde": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|McDonald's - Solrød, Karlslunde|Motelvej 2, 2690 Karlslunde": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
+ },
+ "kæde:norlys_bil|superladere_dk.csv|Norlys|McDonald's - Vejlevej, Fredericia|Vejlevej 22, 7000 Fredericia": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Meny Charlottenlund - Jægersborg Alle|Jægersborg Alle 44, 2920 Charlottenlund": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Norlys Skagen|Auktionsvej 2, 9990 Skagen": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Plantorama Hørsholm|Ådalsvej 50, 2970 Hørsholm": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:norlys_bil|superladere_dk.csv|Norlys|Plantorama Kolding|Skovvangen 41, 6000 Kolding": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:ok_chargers|superladere_dk.csv|OK|OK Aarup, Grønnemose|Industrivej 19, 5560 Aarup": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
+ },
+ "kæde:pieces|udvalgsvarer_dk.csv|PIECES|PIECES Vejle|Torvegade 7E, 7100 Vejle": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
+ },
+ "kæde:seven_eleven|dagligvarer_dk.csv|7-Eleven|7-Eleven Buddinge Station|Buddingevej 270, 2860 Søborg": {
+  "foerst": "2026-12-07",
+  "sidst": "2026-12-07"
  },
  "kæde:sportsworld|udvalgsvarer_dk.csv|Sports World|Sports World Aalborg|Bispensgade 5B, 9000 Aalborg": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:sportsworld|udvalgsvarer_dk.csv|Sports World|Sports World Odense SV|Dalumvej 15, 5250 Odense SV": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:sportsworld|udvalgsvarer_dk.csv|Sports World|Sports World Valby|Valby Torvegade 13, 2500 Valby": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:starbucks|fastfood_kaeder_dk.csv|Starbucks|Starbucks Frederiksborggade|Frederiksborggade 15, 1360 København K": {
   "foerst": "2026-11-02",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:sunset_boulevard|fastfood_kaeder_dk.csv|Sunset Boulevard|Fredericia|Strevelinsvej 2B, 7000 Fredericia": {
   "foerst": "2026-11-18",
@@ -117,15 +153,15 @@
  },
  "kæde:svane|pladskraevende_dk.csv|Svane Køkkenet|Svane Køkkenet Hjørring|Farøvej 1C, 9800 Hjørring": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "kæde:synoptik|udvalgsvarer_dk.csv|Synoptik|Synoptik Bryggen Vejle|Søndertorv 2, 7100 Vejle": {
   "foerst": "2026-11-30",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Deichmann|P1014421455": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Deichmann|P1020056238": {
   "foerst": "2026-11-18",
@@ -133,11 +169,11 @@
  },
  "register:Deichmann|P1032710618": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Deichmann|udvalgsvarer_dk.csv|Deichmann|Deichmann Holstebro|Nørregade 14A, 7500 Holstebro": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Deichmann|udvalgsvarer_dk.csv|Deichmann|Deichmann Slagelse|Vestsjællandscentret 10A, 4200 Slagelse": {
   "foerst": "2026-11-18",
@@ -145,118 +181,118 @@
  },
  "register:H&M HOME|P1023784323": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M HOME|P1023828215": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M HOME|udvalgsvarer_dk.csv|H&M HOME|H&M HOME Aalborg SV|Vandmanden 5C, 9200 Aalborg SV": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M HOME|udvalgsvarer_dk.csv|H&M HOME|H&M HOME Esbjerg N|Ulvevej 110, 6715 Esbjerg N": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M HOME|udvalgsvarer_dk.csv|H&M HOME|H&M HOME København S|Ålandsgade 16, 2300 København S": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M HOME|udvalgsvarer_dk.csv|H&M HOME|H&M HOME Odense C|Vestergade 43, 5000 Odense C": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1003225365": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1005037626": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1011527147": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1012753183": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1016120851": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1016901276": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|P1017715220": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|udvalgsvarer_dk.csv|H&M|H&M Ishøj|Ishøj Østergade 1, 2635 Ishøj": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|udvalgsvarer_dk.csv|H&M|H&M Kids Kastrup|Lufthavnstorvet 4, 2770 Kastrup": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:H&M|udvalgsvarer_dk.csv|H&M|H&M Skanderborg|Adelgade 65, 8660 Skanderborg": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1021743026": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1025464857": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1028209122": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1030021718": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1032476232": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1032755603": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1032780985": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|P1032847311": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|fastfood_kaeder_dk.csv|Joe & The Juice|Joe & The Juice Kastrup Tværvej C|Kastrup Tværvej C 6, 2770 Kastrup": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|fastfood_kaeder_dk.csv|Joe & The Juice|Joe & The Juice Kongens Nytorv|Kongens Nytorv 13, 1050 København K": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|fastfood_kaeder_dk.csv|Joe & The Juice|Joe & The Juice Lufthavnstorvet|Lufthavnstorvet 2, 2770 Kastrup": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|fastfood_kaeder_dk.csv|Joe & The Juice|Joe & The Juice Terminalgade 6|Terminalgade 6, 2770 Kastrup": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  },
  "register:Joe & The Juice|fastfood_kaeder_dk.csv|Joe & The Juice|Joe & The Juice Terminalvej Airside|Terminalvej Airside 12, 2770 Kastrup": {
   "foerst": "2026-11-18",
-  "sidst": "2026-11-30"
+  "sidst": "2026-12-07"
  }
 }

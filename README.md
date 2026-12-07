@@ -1,19 +1,19 @@
 # Danmark: detailhandel. tankstationer og superladere
 
-Otte kortlag med <!--n:punkter-->11.642<!--/n--> punkter: planlovens tre detailhandelskategorier
-(<!--n:daglig-->3.974<!--/n--> dagligvarer · <!--n:udvalg-->2.321<!--/n--> udvalgsvarer · <!--n:plads-->1.762<!--/n--> særlig pladskrævende).
-Desuden <!--n:tank-->2.251<!--/n--> tankanlæg, <!--n:lade-->858<!--/n--> ladeanlæg ≥250 kW og <!--n:food-->476<!--/n--> spisesteder.
+Otte kortlag med <!--n:punkter-->11.646<!--/n--> punkter: planlovens tre detailhandelskategorier
+(<!--n:daglig-->3.978<!--/n--> dagligvarer · <!--n:udvalg-->2.321<!--/n--> udvalgsvarer · <!--n:plads-->1.762<!--/n--> særlig pladskrævende).
+Desuden <!--n:tank-->2.250<!--/n--> tankanlæg, <!--n:lade-->859<!--/n--> ladeanlæg ≥250 kW og <!--n:food-->476<!--/n--> spisesteder.
 
-Opdateret <!--n:opdateret-->1. december 2026<!--/n-->. Alle rækker har adresse + koordinater (Latitude/Longitude).
+Opdateret <!--n:opdateret-->7. december 2026<!--/n-->. Alle rækker har adresse + koordinater (Latitude/Longitude).
 CSV'er er UTF-8 med BOM (æ/ø/å vises korrekt i Excel).
 
 ## Filer
 - `kort_soeg.html` — INTERAKTIVT KORT MED ADRESSESØGNING: adressesøgning (Klimadatastyrelsens Adressevælger; DAWA lukkede 1/10-2026) der flyver til enhver adresse og viser nærmeste stationer. Kategori-knapper, farve pr. mærke, klik-info, zoom/panorering. **Selvstændig:** kort-motoren (Leaflet + markercluster) er indlejret i filen, så den virker uden CDN — kun baggrundsfliserne (OpenStreetMap) og adressesøgningen (Adressevælgeren) kræver internet. Viser et synligt datostempel ("Data pr. …") så man altid kan se hvor friskt det er.
 - `kaede_adresser.xlsx` — Excel med 6 faner (Superladere, Spisesteder, Tankstationer, Dagligvarer, Udvalgsvarer, Pladskrævende). Latitude/Longitude/effekt/antal er ægte tal-celler (kan sorteres/filtreres numerisk).
-- `superladere_dk.csv` — <!--n:lade-->858<!--/n--> ladeanlæg ≥250 kW: **<!--n:lade_bil-->826<!--/n--> til personbil + <!--n:lade_lastbil-->32<!--/n--> lastbil-ladere**
+- `superladere_dk.csv` — <!--n:lade-->859<!--/n--> ladeanlæg ≥250 kW: **<!--n:lade_bil-->827<!--/n--> til personbil + <!--n:lade_lastbil-->32<!--/n--> lastbil-ladere**
   (kolonnen `Lastbil` = `ja` markerer sidstnævnte; de vises som eget lag på kortet)
 - `fastfood_kaeder_dk.csv` — <!--n:food-->476<!--/n--> spisesteder: fastfood, café og juicebar
-- `tankstationer_dk.csv` — <!--n:tank-->2.251<!--/n--> tankanlæg: **<!--n:tank_bil-->2.128<!--/n--> almindelige + <!--n:tank_lastbil-->123<!--/n--> lastbilanlæg**
+- `tankstationer_dk.csv` — <!--n:tank-->2.250<!--/n--> tankanlæg: **<!--n:tank_bil-->2.127<!--/n--> almindelige + <!--n:tank_lastbil-->123<!--/n--> lastbilanlæg**
   (kolonnen `Lastbil` = `ja`; de vises som eget lag på kortet)
 - `dawa.py` — adressenormalisering mod DAR (Datafordeleren; kræver `DATAFORDELER_API_KEY`) og Klimadatastyrelsens Adressevask — DAWA lukkede 1/10-2026, se `REFRESH.md`. Enhver adresse verificeres mod rækkens
   EGEN koordinat: kildens husnummer beholdes kun hvis det findes og ligger ved anlægget,
@@ -29,12 +29,12 @@ CSV'er er UTF-8 med BOM (æ/ø/å vises korrekt i Excel).
 - `retailkort_data.json` — data-feed som kortet henter live (med indbygget fallback); se `AUTO_UPDATE.md`
 - `AUTO_UPDATE.md` + `.github/workflows/weekly-refresh.yml` — ugentlig automatisk opdatering via GitHub Actions
 
-## ⚡ Superladere (≥250 kW) — <!--n:lade_bil-->826<!--/n--> personbil + <!--n:lade_lastbil-->32<!--/n--> lastbil
+## ⚡ Superladere (≥250 kW) — <!--n:lade_bil-->827<!--/n--> personbil + <!--n:lade_lastbil-->32<!--/n--> lastbil
 Kilde: operatørernes officielle ladekort/API'er (Clever, Norlys, Circle K, E.ON, OK, Shell Recharge, Ionity m.fl.); Tesla autoritativt fra supercharge.info; adresser via DAR (Datafordeleren).
 
 **Personbil-laget efter operatør:**
 <!--n:lade_maerker-->
-Clever 163, Norlys 163, Circle K 129, OK 83, E.ON 69, Uno-X 38, Tesla 36,
+Clever 163, Norlys 163, Circle K 129, OK 83, E.ON 70, Uno-X 38, Tesla 36,
 EWII 29, Shell Recharge 27, Ionity 15, Allego 13, Spirii 11, EDF 10, Eviny 10,
 Stella 8, Fastned 7, Q8 5, Powered by E.ON Drive & Clever 4, PowerGo 3, AmpGo 1,
 Better Energy 1, TotalEnergies 1.
@@ -72,7 +72,7 @@ eget lokationsnavn; i OSM står der kun OK's AC-billader (`motorcar=yes`). Den 1
 Korsør (02-10-2026), er OK's egen lastbilladepark ved Storebælt med Sjællands første offentlige
 megawattlader: ét MCS-udtag på 1.000 kW og tre CCS-udtag på 400-600 kW (OK's pressemeddelelse
 26-08-2026 og standernes skilte '1000 kW · Truck' / '600 kW · Truck').
-Regel: effekt pr. udtag 250–600 kW for personbiler (ét CCS-udtag giver højst 600 kW) og op til 1.200 kW for lastbilladere med MCS (verificeret: <!--n:lade_i_interval-->alle 858 rækker<!--/n--> ligger i intervallet; loftet var 500 kW indtil 01-10-2026, da Clever åbnede 600 kW-udtag til biler), ELLER
+Regel: effekt pr. udtag 250–600 kW for personbiler (ét CCS-udtag giver højst 600 kW) og op til 1.200 kW for lastbilladere med MCS (verificeret: <!--n:lade_i_interval-->alle 859 rækker<!--/n--> ligger i intervallet; loftet var 500 kW indtil 01-10-2026, da Clever åbnede 600 kW-udtag til biler), ELLER
 Tesla Supercharger. `Antal_ladere` er antallet af udtag (EVSE'er) på ≥250 kW — langsomme
 AC- og CHAdeMO-stik på samme anlæg tælles IKKE med. Kortet kalder dem **ladepunkter**
 (EU's AFIR-term for én ladeplads til ét køretøj), ikke "ladestandere" — Veri Centret er
@@ -80,7 +80,7 @@ fx 10 ladepunkter fordelt på 5 fysiske standere.
 
 **Ugentlig overvågning (fra 13-10-2026)**, regnet af `refresh_retail.py`'s registre:
 <!--n:lade_daekning-->
-840 af 858 rækker holdes hver uge op mod en kilde: 411, hvor nye anlæg tilføjes automatisk fra
+841 af 859 rækker holdes hver uge op mod en kilde: 412, hvor nye anlæg tilføjes automatisk fra
 operatørens egen liste (Clever, OK, E.ON, Tesla via supercharge.info, Ionity, Allego, Eviny,
 Fastned, Q8 (bil) og AmpGo), og 429, hvor nye anlæg kun meldes (Norlys, Circle K, Uno-X, EWII, Shell
 Recharge, EDF, Spirii og PowerGo). 3 står som KENDT med belæg: kilden har dem ikke, så de kan ikke
@@ -123,9 +123,9 @@ husnumre (Købmagergade 43 og Strandlodsvej 15D).
 Laget dækker **restauration** bredt — fastfood, café og juicebar. Det er bevidst ikke
 en af planlovens tre detailhandelskategorier: restauration er ikke detailhandel.
 
-## 🛒 Dagligvarer — <!--n:daglig-->3.974<!--/n--> (planlovens kategori 1)
+## 🛒 Dagligvarer — <!--n:daglig-->3.978<!--/n--> (planlovens kategori 1)
 <!--n:daglig_maerker-->
-Netto 582, Apotek 547, REMA 1000 447, Coop 365discount 320, Brugsen 264,
+Netto 582, Apotek 549, REMA 1000 448, Coop 365discount 321, Brugsen 264,
 Matas 264, SuperBrugsen 218, Lidl 171, Normal 170, 7-Eleven 168, Min Købmand 166,
 SPAR 141, MENY 116, føtex 102, Lagkagehuset 86, Let-Køb 67, Kvickly 61,
 Apoteksudsalg 20, Bilka 18, Løvbjerg 18, føtex food 17, Billigblomst 11.
@@ -140,7 +140,7 @@ Bagerier (Lagkagehuset) og kiosker (7-Eleven) hører ligeledes her.
 
 `Apoteksudsalg` er skilt ud som eget mærke: Apotekerforeningens egen tæller siger
 **536 receptekspederende enheder** (apoteker og apoteksfilialer) og **21 apoteksudsalg**
-— en anden enhedstype med begrænset lager. Datasættet har <!--n:apotek-->547<!--/n--> + <!--n:apoteksudsalg-->20<!--/n-->.
+— en anden enhedstype med begrænset lager. Datasættet har <!--n:apotek-->549<!--/n--> + <!--n:apoteksudsalg-->20<!--/n-->.
 Afviget skyldes at foreningens tal er opgjort på et andet tidspunkt end vores hentning;
 tidligere stod her 540 + 19 med en fordeling (222+318), der ikke findes på foreningens side.
 
@@ -365,22 +365,22 @@ fordi OSM tagger kæden `brand=thansen.dk`, mens mit verifikations-regex var ANK
 `sources.osm_brand()` ankrer ikke sit regex og rammer derfor rigtigt — fejlen var kun
 i verifikationsscriptet.
 
-## ⛽ Tankstationer — <!--n:tank_bil-->2.128<!--/n--> almindelige + <!--n:tank_lastbil-->123<!--/n--> lastbilanlæg
+## ⛽ Tankstationer — <!--n:tank_bil-->2.127<!--/n--> almindelige + <!--n:tank_lastbil-->123<!--/n--> lastbilanlæg
 <!--n:tank_maerker-->
-OK 691, Uno-X 279, Circle K 206, Shell 202, Ingo 196, Go'on 195, F24 140, Q8 103,
+OK 689, Uno-X 279, Circle K 206, Shell 202, Go'on 196, Ingo 196, F24 140, Q8 103,
 OIL! 71, CNG/biogas 20, Oles Olie 8, Lavpris 6, Øboens 4, Uafhængig 3,
 HK Benzin 2, KP Benzin 1, Kai Dige Bach 1.
 <!--/n-->
 
 Kilde: OK fra officielt API; Uno-X, Circle K, Ingo, OIL!, Q8 og F24 fra kædernes egne lister hver uge (Shell kun som rapport); øvrige fra officielle findere/OpenStreetMap, adresser via DAR (Datafordeleren). Marina- og
-flyvepladsanlæg er holdt ude; lastbilanlæg er med, men i eget lag. Officiel brancheopgørelse (Drivkraft Danmark): ~2.145; vi har <!--n:tank_bil-->2.128<!--/n-->.
+flyvepladsanlæg er holdt ude; lastbilanlæg er med, men i eget lag. Officiel brancheopgørelse (Drivkraft Danmark): ~2.145; vi har <!--n:tank_bil-->2.127<!--/n-->.
 
 Q8/F24 (01-10-2026): Q8 Frøslev Vest og F24 Frøslev Øst er Circle K fra 01-01-2026 (CVR), F24 Frejasvej 23D (Hillerød) og Vintapperbuen 1A (Kirke Hyllinge) er vaskehaller uden brændstof, og "Q8 Vestervig" stod ikke i Q8's liste og har ingen Q8-enhed i CVR — alle fem slettet.
 
 **Lastbilanlæg — <!--n:tank_lastbil-->123<!--/n-->.** <!--n:tank_lastbil_maerker-->Uno-X 81, Circle K 25, Shell 12, Go'on 5<!--/n--> (01-10-2026: 60 Uno-X Truck-anlæg manglede og er hentet fra Uno-X' egen liste; YX Truck blev Uno-X Truck i april 2023; Shell CRT Padborg Nord, Truckstop Port of Aarhus og Shell Truck Recharge City tilføjet).
 Diesel + AdBlue uden benzin, altså ikke brugbare for en bilist. De har eget lag og egen
 til/fra-knap 🚚, så sammenligningen med Drivkraft Danmarks opgørelse af offentlige
-tankstationer stadig går på samme population (<!--n:tank_bil-->2.128<!--/n--> mod deres ~2.145).
+tankstationer stadig går på samme population (<!--n:tank_bil-->2.127<!--/n--> mod deres ~2.145).
 Circle K's egne stamdata klassificerer 8 danske anlæg som `siteType=EV` uden brændstof;
 de hører i superlader-laget og er holdt ude her.
 
@@ -388,7 +388,7 @@ de hører i superlader-laget og er holdt ude her.
 - **Otte lag** med hver sin til/fra-knap: Tankstationer ⛽, Lastbil-tank 🚚,
   Spisesteder 🍔, Dagligvarer 🛒, Udvalgsvarer 🛍️, Pladskrævende 🏗️, Superladere ⚡
   og Lastbil-ladere 🚛
-- De tre retail-lag starter **slukket**: alle otte tændt giver <!--n:punkter-->11.642<!--/n--> nåle og et
+- De tre retail-lag starter **slukket**: alle otte tændt giver <!--n:punkter-->11.646<!--/n--> nåle og et
   ulæseligt kort. Kortet åbner derfor med <!--n:start_punkter-->3.585<!--/n--> punkter og resten tændes efter behov.
 - Farve = mærke/operatør (signaturforklaring i højre side; klik for at skjule)
 - Klik på et punkt → navn, adresse, mærke (+ effekt/stik/ladepunkter for ladere)

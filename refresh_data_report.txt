@@ -1,3 +1,3 @@
-refresh_data.py koert 2026-11-30 14:40
-OK: 691 rækker hentet (i alt 2251 i filen)
-Tesla: 36 rækker hentet (i alt 857 i filen)
+refresh_data.py koert 2026-12-07 14:21
+OK: 689 rækker hentet (i alt 2249 i filen)
+Tesla: 36 rækker hentet (i alt 858 i filen)

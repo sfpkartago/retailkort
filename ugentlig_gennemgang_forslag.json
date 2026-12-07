@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "nr": 1,
+  "handling": "fjern",
+  "id": "plads:Terminalen Amager A/S",
+  "fil": "pladskraevende_dk.csv",
+  "fra": {
+   "Mærke": "Terminalen",
+   "Navn": "Terminalen Amager A/S",
+   "Adresse": "Englandsvej 391, 2770 Kastrup"
+  },
+  "kilder": "Ugentlig gennemgang 07-12-2026: CVR: P 1029180608 «Terminalen Amager A/S» ophørte 2026-03-23; CVR: P 1030023680 «Terminalen Amager A/S» ophørte 2026-12-01; CVR: «Autohuset Vestergaard A/S Personvogne» (P 1032842042, branche 478100, 953190) er registreret på adressen fra 2026-09-17 - en ny forretning i samme branche."
+ },
+ {
+  "nr": 2,
+  "handling": "fjern",
+  "id": "plads:Terminalen Taastrup A/S",
+  "fil": "pladskraevende_dk.csv",
+  "fra": {
+   "Mærke": "Terminalen",
+   "Navn": "Terminalen Taastrup A/S",
+   "Adresse": "Øtoftegårdsvej 2, 2630 Taastrup"
+  },
+  "kilder": "Ugentlig gennemgang 07-12-2026: CVR: P 1029963688 «Terminalen Taastrup A/S» ophørte 2026-12-01; CVR: «Autohuset Vestergaard A/S Personvogne» (P 1032782058, branche 478100, 953190) er registreret på adressen fra 2026-09-17 - en ny forretning i samme branche."
+ }
+]

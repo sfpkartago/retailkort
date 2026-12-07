@@ -192,6 +192,7 @@ Apotek,Lyngbyvej Apotek Østerbro,"Lyngbyvej 38, st., 2100 København Ø",2100,K
 Apotek,Ryparken Apotek,"Lyngbyvej 153, 2100 København Ø",2100,København Ø,55.718006,12.556473
 Apotek,Strandboulevarden Apotek Østerbro,"Nordre Frihavnsgade 81, st. th, 2100 København Ø",2100,København Ø,55.703483,12.587307
 Apotek,Trianglen Central Apotek,"Trianglen 2, st., 2100 København Ø",2100,København Ø,55.699671,12.577048
+Apotek,Vibenshus Apotek,"Lyngbyvej 11, 2100 København Ø",2100,København Ø,55.707685,12.561582
 Apotek,Nordhavn Apotek,"Århusgade 134A, 2150 Nordhavn",2150,Nordhavn,55.707619,12.594733
 Apotek,København Apoteket Svalen,"Nørrebrogade 224, 2200 København N",2200,København N,55.700146,12.540159
 Apotek,København Hamlets Apotek,"Hamletsgade 2, 2200 København N",2200,København N,55.703043,12.547754
@@ -469,6 +470,7 @@ Apotek,Christiansfeld Apotek,"Lindegade 35C, 6070 Christiansfeld",6070,Christian
 Apotek,Haderslev Hjorte Apotek,"Bispebroen 2, st., 6100 Haderslev",6100,Haderslev,55.250847,9.485180
 Apotek,Haderslev Krone Apotek,"Bredgade 12, 6100 Haderslev",6100,Haderslev,55.255132,9.482988
 Apotek,Haderslev Løve Apotek,"Jomfrustien 40, 6100 Haderslev",6100,Haderslev,55.250575,9.496761
+Apotek,Erlev Løve Apotek - Haderslev,"Erlev Bjerge 62A, 6100 Haderslev",6100,Haderslev,55.235465,9.485917
 Apotek,Aabenraa Hjorte Apotek,"Madevej 31, 6200 Aabenraa",6200,Aabenraa,55.045810,9.419947
 Apotek,Aabenraa Løve Apotek,"Madevej 9, 6200 Aabenraa",6200,Aabenraa,55.043844,9.420490
 Apotek,Aabenraa Svane Apotek,"Opnørplads 1-3, 6200 Aabenraa",6200,Aabenraa,55.043531,9.422558
@@ -1150,6 +1152,7 @@ Coop 365discount,365discount Holbæk Taastrup Møllevej,"Tåstrup Møllevej 2, 4
 Coop 365discount,365discount Lejre,"Kornvænget 2, 4320 Lejre",4320,Lejre,55.603573,11.968485
 Coop 365discount,365discount Tølløse,"Industrivej 1A, 4340 Tølløse",4340,Tølløse,55.612630,11.762113
 Coop 365discount,365discount Elmegade,"Elmegade 20, 4400 Kalundborg",4400,Kalundborg,55.678513,11.098286
+Coop 365discount,365discount Kalundborg Sct. Jø,"Sct Jørgensbjerg 43, 4400 Kalundborg",4400,Kalundborg,55.681473,11.104052
 Coop 365discount,365discount Ubby,"Torvet 11, Ubby, 4490 Jerslev Sjælland",4490,Jerslev Sjælland,55.618020,11.214395
 Coop 365discount,"365discount Nykøbing Sj., Jernbanevej","Jernbanevej 6, 4500 Nykøbing Sj",4500,Nykøbing Sj,55.921770,11.672933
 Coop 365discount,365discount Hørve,"Vallekildevej 27, 4534 Hørve",4534,Hørve,55.751870,11.449566
@@ -3338,6 +3341,7 @@ REMA 1000,"Herning, Snejbjerg","Snejbjerg Hovedgade 40C, 7400 Herning",7400,Hern
 REMA 1000,"Herning, Tjørring","Valløvej 2, 7400 Herning",7400,Herning,56.153230,8.932616
 REMA 1000,"Herning, Viborgvej","Viborgvej 63, 7400 Herning",7400,Herning,56.144833,8.990475
 REMA 1000,"Herning, Gullestrup","Nordskrænten 20, 7400 Herning",7400,Herning,56.165455,8.969595
+REMA 1000,Herning Centret,"Merkurvej 1B, 7400 Herning",7400,Herning,56.135412,9.000479
 REMA 1000,"Ikast, E. Christensens Vej","E Christensens Vej 9, 7430 Ikast",7430,Ikast,56.138874,9.141077
 REMA 1000,"Ikast, Marienlunds Allé","Marienlunds Alle 2, 7430 Ikast",7430,Ikast,56.131835,9.165300
 REMA 1000,Bording,"Søndergade 62, 7441 Bording",7441,Bording,56.141325,9.273669

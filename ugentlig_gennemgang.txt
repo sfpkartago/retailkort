@@ -1,148 +1,168 @@
-Ugentlig gennemgang 2026-11-30 15:55 (ugentlig_gennemgang.py)
+Ugentlig gennemgang 2026-12-07 15:45 (ugentlig_gennemgang.py)
 Mulige lukninger fra kædernes egne lister og registertjekkets fund, slået op i CVR. Botten sletter aldrig selv; skriv «godkend» (eller «godkend 1, 3») for at anvende forslagene under KLAR.
-59 fund: 0 klar til godkendelse · 7 hvor kilderne er uenige · 52 der mangler en kilde · 0 fejl.
-Kædernes lister: kørslen 2026-11-30 15:10; fejlede hentere: loevbjerg, nettoline, powergo
-Rækker uden egen kilde: 255 af 982 slået op i CVR i uge 49 (ugens del er 255; alle hver 4. uge); 0 med en ændring i CVR.
-Registertjekket: kørslen 2026-11-30 15:47
+66 fund: 2 klar til godkendelse · 10 hvor kilderne er uenige · 54 der mangler en kilde · 0 fejl.
+Kædernes lister: kørslen 2026-12-07 14:59; fejlede hentere: bauhaus, ewii, ikea, landogfritid
+Rækker uden egen kilde: 247 af 980 slået op i CVR i uge 50 (ugens del er 247; alle hver 4. uge); 3 med en ændring i CVR.
+Registertjekket: kørslen 2026-12-07 15:37
+
+KLAR TIL GODKENDELSE — to positive kilder; forslaget står i ugentlig_gennemgang_forslag.json
+    1. SLET    Terminalen | Terminalen Amager A/S | Englandsvej 391, 2770 Kastrup  (CVR-tjek, ingen egen liste; 1 uge på listen)
+         - CVR: P 1029180608 «Terminalen Amager A/S» ophørte 2026-03-23
+         - CVR: P 1030023680 «Terminalen Amager A/S» ophørte 2026-12-01
+         - CVR: «Autohuset Vestergaard A/S Personvogne» (P 1032842042, branche 478100, 953190) er registreret på adressen fra 2026-09-17 - en ny forretning i samme branche
+    2. SLET    Terminalen | Terminalen Taastrup A/S | Øtoftegårdsvej 2, 2630 Taastrup  (CVR-tjek, ingen egen liste; 1 uge på listen)
+         - CVR: P 1029963688 «Terminalen Taastrup A/S» ophørte 2026-12-01
+         - CVR: «Autohuset Vestergaard A/S Personvogne» (P 1032782058, branche 478100, 953190) er registreret på adressen fra 2026-09-17 - en ny forretning i samme branche
 
 KILDERNE ER UENIGE — kædens liste eller registret mangler den, men CVR har den aktiv
-    1. LUKKET? Coop 365discount | 365discount Ebeltoft | Kirkegårdsvej 1, 8400 Ebeltoft  (kædens liste: coop; 6 uger på listen)
+    3. LUKKET? Coop 365discount | 365discount Ebeltoft | Kirkegårdsvej 1, 8400 Ebeltoft  (kædens liste: coop; 7 uger på listen)
          - CVR: P 1021307943 «365discount Ebeltoft brf» er aktiv på adressen (siden 2016-04-06)
-    2. LUKKET? Netto | Netto Ryvangs Allé | Ryvangs Allé 87, 2900 Hellerup  (kædens liste: netto; 6 uger på listen)
-         - CVR: P 1014405395 «NETTO» er aktiv på adressen (siden 2008-06-19)
-    3. LUKKET? Starbucks | Starbucks Frederiksborggade | Frederiksborggade 15, 1360 København K  (kædens liste: starbucks; 5 uger på listen)
+    4. LUKKET? Starbucks | Starbucks Frederiksborggade | Frederiksborggade 15, 1360 København K  (kædens liste: starbucks; 6 uger på listen)
          - CVR: P 1020211829 «Starbucks Frederiksborggade» er aktiv på adressen (siden 2015-03-09)
-    4. LUKKET? Let-Køb | LETKØB Bedsted | Lundbyesvej 9, Bedsted, 6240 Løgumkloster  (kædens liste: dagrofa; 4 uger på listen)
+    5. LUKKET? Let-Køb | LETKØB Bedsted | Lundbyesvej 9, Bedsted, 6240 Løgumkloster  (kædens liste: dagrofa; 5 uger på listen)
          - CVR: P 1002676838 «LetKøb-Bedsted v/Conny Thomsen» er aktiv på adressen (siden 1996-09-20)
-    5. LUKKET? Joe & The Juice | Joe & The Juice Kongens Nytorv | Kongens Nytorv 13, 1050 København K  (registertjek: Joe & The Juice; 2 uger på listen)
+    6. LUKKET? Joe & The Juice | Joe & The Juice Kongens Nytorv | Kongens Nytorv 13, 1050 København K  (registertjek: Joe & The Juice; 3 uger på listen)
          - CVR: P 1017511226 «JOE & THE JUICE - Kongens Nytorv» er aktiv på adressen (siden 2012-02-29)
-    6. LUKKET? Coop 365discount | 365discount Svenstrup | Hobrovej 751, 9230 Svenstrup J  (kædens liste: coop; 1 uge på listen)
+    7. LUKKET? Sports World | Sports World Odense SV | Dalumvej 15, 5250 Odense SV  (kædens liste: sportsworld; 3 uger på listen)
+         - CVR: P 1016181567 «SPORT MASTER Odense SV» er aktiv på adressen (siden 2010-07-09)
+    8. LUKKET? Coop 365discount | 365discount Svenstrup | Hobrovej 751, 9230 Svenstrup J  (kædens liste: coop; 2 uger på listen)
          - CVR: P 1010708113 «365discount Svenstrup» er aktiv på adressen (siden 2004-09-02)
-    7. LUKKET? Synoptik | Synoptik Bryggen Vejle | Søndertorv 2, 7100 Vejle  (kædens liste: synoptik; 1 uge på listen)
+    9. LUKKET? Sports World | Sports World Valby | Valby Torvegade 13, 2500 Valby  (kædens liste: sportsworld; 2 uger på listen)
+         - CVR: P 1013707444 «SPORT MASTER Spinderiet» er aktiv på adressen (siden 2007-10-19)
+   10. LUKKET? Synoptik | Synoptik Bryggen Vejle | Søndertorv 2, 7100 Vejle  (kædens liste: synoptik; 2 uger på listen)
          - CVR: P 1014929092 «SYNOPTIK A/S Bryggen» er aktiv på adressen (siden 2008-04-13)
+   11. LUKKET? 7-Eleven | 7-Eleven Buddinge Station | Buddingevej 270, 2860 Søborg  (kædens liste: seven_eleven; 1 uge på listen)
+         - CVR: P 1014090815 «DSB 7-Eleven Buddinge» er aktiv på adressen (siden 2008-01-01)
+   12. LUKKET? PIECES | PIECES Vejle | Torvegade 7E, 7100 Vejle  (kædens liste: pieces; 1 uge på listen)
+         - CVR: P 1029082614 «PIECES Vejle» er aktiv på adressen (siden 2023-03-01)
 
 MANGLER EN KILDE — kun én kilde (eller ingen); står igen næste uge, til den er afklaret
-    8. LUKKET? Matas | Matas | Ugandavej 111, 2770 Kastrup  (kædens liste: matas; 7 uger på listen)
+   13. LUKKET? Matas | Matas | Ugandavej 111, 2770 Kastrup  (kædens liste: matas; 8 uger på listen)
          - CVR: P 1008621906 «MATAS 14170» lukker: ophørsdato 2026-12-11
          - Butikken står til at lukke; slet rækken, når datoen er passeret, og en kilde mere bekræfter det
-    9. LUKKET? Let-Køb | LETKØB Den Gl. Købmandsg. | Havnebyvej 211 -  Mølby, 6792 Rømø  (kædens liste: dagrofa; 4 uger på listen)
+   14. LUKKET? Let-Køb | LETKØB Den Gl. Købmandsg. | Havnebyvej 211 -  Mølby, 6792 Rømø  (kædens liste: dagrofa; 5 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   10. LUKKET? Let-Køb | LETKØB Ørting Handelspl. | Horsensvej 121 - Ørting, 8300 Odder  (kædens liste: dagrofa; 4 uger på listen)
+   15. LUKKET? Let-Køb | LETKØB Ørting Handelspl. | Horsensvej 121 - Ørting, 8300 Odder  (kædens liste: dagrofa; 5 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   11. LUKKET? Deichmann | Deichmann Holstebro | Nørregade 14A, 7500 Holstebro  (registertjek: Deichmann; 2 uger på listen)
+   16. LUKKET? Deichmann | Deichmann Holstebro | Nørregade 14A, 7500 Holstebro  (registertjek: Deichmann; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   12. NY?     Deichmann | Deichmann Sko - Hjørring Metropol Shoppi | Østergade 30, 9800 Hjørring  (registertjek: Deichmann; 2 uger på listen)
+   17. NY?     Deichmann | Deichmann Sko - Hjørring Metropol Shoppi | Østergade 30, 9800 Hjørring  (registertjek: Deichmann; 3 uger på listen)
          - CVR: «Deichmann Sko - Hjørring Metropol Shoppingcenter» (P 1014421455) er registreret på adressen; nærmeste række hos os 50945 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   13. NY?     Deichmann | Deichmann Sko - Køge Brogade | Brogade 7A, 4600 Køge  (registertjek: Deichmann; 2 uger på listen)
+   18. NY?     Deichmann | Deichmann Sko - Køge Brogade | Brogade 7A, 4600 Køge  (registertjek: Deichmann; 3 uger på listen)
          - CVR: «Deichmann Sko - Køge Brogade» (P 1032710618) er registreret på adressen; nærmeste række hos os 18323 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   14. LUKKET? EWII | Rema 1000 - Jyllandsgade (Havneparken Ve | Jyllandsgade 6, 7100 Vejle  (kædens liste: ewii; 2 uger på listen)
-         - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   15. NY?     H&M | 790 Hennes & Mauritz | Kordilgade 28, 4400 Kalundborg  (registertjek: H&M; 2 uger på listen)
+   19. NY?     H&M | 790 Hennes & Mauritz | Kordilgade 28, 4400 Kalundborg  (registertjek: H&M; 3 uger på listen)
          - CVR: «790 Hennes & Mauritz» (P 1016901276) er registreret på adressen; nærmeste række hos os 34820 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   16. NY?     H&M | 826 H & M HENNES & MAURITZ A/S | Skomagergade 15, 4000 Roskilde  (registertjek: H&M; 2 uger på listen)
+   20. NY?     H&M | 826 H & M HENNES & MAURITZ A/S | Skomagergade 15, 4000 Roskilde  (registertjek: H&M; 3 uger på listen)
          - CVR: «826 H & M HENNES & MAURITZ A/S» (P 1005037626) er registreret på adressen; nærmeste række hos os 1437 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   17. NY?     H&M | 838 H & M HENNES & MAURITZ A/S | Bredgade 24, 7400 Herning  (registertjek: H&M; 2 uger på listen)
+   21. NY?     H&M | 838 H & M HENNES & MAURITZ A/S | Bredgade 24, 7400 Herning  (registertjek: H&M; 3 uger på listen)
          - CVR: «838 H & M HENNES & MAURITZ A/S» (P 1003225365) er registreret på adressen; nærmeste række hos os 1578 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   18. NY?     H&M | 861 H & M HENNES & MAURITZ A/S | Rådhusstræde 4, 8900 Randers C  (registertjek: H&M; 2 uger på listen)
+   22. NY?     H&M | 861 H & M HENNES & MAURITZ A/S | Rådhusstræde 4, 8900 Randers C  (registertjek: H&M; 3 uger på listen)
          - CVR: «861 H & M HENNES & MAURITZ A/S» (P 1011527147) er registreret på adressen; nærmeste række hos os 3792 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   19. NY?     H&M | 862 H & M HENNES & MAURITZ A/S | Nørregade 29, 7100 Vejle  (registertjek: H&M; 2 uger på listen)
+   23. NY?     H&M | 862 H & M HENNES & MAURITZ A/S | Nørregade 29, 7100 Vejle  (registertjek: H&M; 3 uger på listen)
          - CVR: «862 H & M HENNES & MAURITZ A/S» (P 1012753183) er registreret på adressen; nærmeste række hos os 727 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   20. NY?     H&M | 877 Hennes & Mauritz a/s | Adelgade 1, 8660 Skanderborg  (registertjek: H&M; 2 uger på listen)
+   24. NY?     H&M | 877 Hennes & Mauritz a/s | Adelgade 1, 8660 Skanderborg  (registertjek: H&M; 3 uger på listen)
          - CVR: «877 Hennes & Mauritz a/s» (P 1017715220) er registreret på adressen; nærmeste række hos os 575 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   21. NY?     H&M | 879 Hennes & Mauritz | Skt. Clemens Torv 10, 8000 Aarhus C  (registertjek: H&M; 2 uger på listen)
+   25. NY?     H&M | 879 Hennes & Mauritz | Skt. Clemens Torv 10, 8000 Aarhus C  (registertjek: H&M; 3 uger på listen)
          - CVR: «879 Hennes & Mauritz» (P 1016120851) er registreret på adressen; nærmeste række hos os 761 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   22. LUKKET? H&M | H&M Ishøj | Ishøj Østergade 1, 2635 Ishøj  (registertjek: H&M; 2 uger på listen)
+   26. LUKKET? H&M | H&M Ishøj | Ishøj Østergade 1, 2635 Ishøj  (registertjek: H&M; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   23. LUKKET? H&M | H&M Kids Kastrup | Lufthavnstorvet 4, 2770 Kastrup  (registertjek: H&M; 2 uger på listen)
+   27. LUKKET? H&M | H&M Kids Kastrup | Lufthavnstorvet 4, 2770 Kastrup  (registertjek: H&M; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   24. LUKKET? H&M | H&M Skanderborg | Adelgade 65, 8660 Skanderborg  (registertjek: H&M; 2 uger på listen)
+   28. LUKKET? H&M | H&M Skanderborg | Adelgade 65, 8660 Skanderborg  (registertjek: H&M; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   25. NY?     H&M HOME | 501 HOME - H&M | Købmagergade 36, 1150 København K  (registertjek: H&M HOME; 2 uger på listen)
+   29. NY?     H&M HOME | 501 HOME - H&M | Købmagergade 36, 1150 København K  (registertjek: H&M HOME; 3 uger på listen)
          - CVR: «501 HOME - H&M» (P 1023784323) er registreret på adressen; nærmeste række hos os 2505 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   26. NY?     H&M HOME | 502 - HOME H&M | Arne Jacobsens Allé 12, 2300 København S  (registertjek: H&M HOME; 2 uger på listen)
+   30. NY?     H&M HOME | 502 - HOME H&M | Arne Jacobsens Allé 12, 2300 København S  (registertjek: H&M HOME; 3 uger på listen)
          - CVR: «502 - HOME H&M» (P 1023828215) er registreret på adressen; nærmeste række hos os 4058 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   27. LUKKET? H&M HOME | H&M HOME Aalborg SV | Vandmanden 5C, 9200 Aalborg SV  (registertjek: H&M HOME; 2 uger på listen)
+   31. LUKKET? H&M HOME | H&M HOME Aalborg SV | Vandmanden 5C, 9200 Aalborg SV  (registertjek: H&M HOME; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   28. LUKKET? H&M HOME | H&M HOME Esbjerg N | Ulvevej 110, 6715 Esbjerg N  (registertjek: H&M HOME; 2 uger på listen)
+   32. LUKKET? H&M HOME | H&M HOME Esbjerg N | Ulvevej 110, 6715 Esbjerg N  (registertjek: H&M HOME; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   29. LUKKET? H&M HOME | H&M HOME København S | Ålandsgade 16, 2300 København S  (registertjek: H&M HOME; 2 uger på listen)
+   33. LUKKET? H&M HOME | H&M HOME København S | Ålandsgade 16, 2300 København S  (registertjek: H&M HOME; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   30. LUKKET? H&M HOME | H&M HOME Odense C | Vestergade 43, 5000 Odense C  (registertjek: H&M HOME; 2 uger på listen)
+   34. LUKKET? H&M HOME | H&M HOME Odense C | Vestergade 43, 5000 Odense C  (registertjek: H&M HOME; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   31. NY?     Joe & The Juice | JOE & THE JUICE -  Exxit59 | Dtc Torvet 24, 7100 Vejle  (registertjek: Joe & The Juice; 2 uger på listen)
+   35. NY?     Joe & The Juice | JOE & THE JUICE -  Exxit59 | Dtc Torvet 24, 7100 Vejle  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «JOE & THE JUICE -  Exxit59» (P 1032476232) er registreret på adressen; nærmeste række hos os 5738 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   32. NY?     Joe & The Juice | JOE & THE JUICE - Airport 3 / Baggage | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   36. NY?     Joe & The Juice | JOE & THE JUICE - Airport 3 / Baggage | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «JOE & THE JUICE - Airport 3 / Baggage» (P 1021743026) er registreret på adressen; nærmeste række hos os 346 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   33. NY?     Joe & The Juice | JOE & THE JUICE - CPH Airport T3 Torvet | Lufthavnsboulevarden 7, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   37. NY?     Joe & The Juice | JOE & THE JUICE - CPH Airport T3 Torvet | Lufthavnsboulevarden 7, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «JOE & THE JUICE - CPH Airport T3 Torvet» (P 1030021718) er registreret på adressen; nærmeste række hos os 387 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   34. NY?     Joe & The Juice | JOE & THE JUICE - Ny Carlsberg Vej 85 | Ny Carlsberg Vej 85, 1799 København V  (registertjek: Joe & The Juice; 2 uger på listen)
+   38. NY?     Joe & The Juice | JOE & THE JUICE - Ny Carlsberg Vej 85 | Ny Carlsberg Vej 85, 1799 København V  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «JOE & THE JUICE - Ny Carlsberg Vej 85» (P 1032847311) er registreret på adressen; nærmeste række hos os 1166 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   35. NY?     Joe & The Juice | JOE & THE JUICE - Store Kongensgade 69B | Store Kongensgade 69B, 1264 København K  (registertjek: Joe & The Juice; 2 uger på listen)
+   39. NY?     Joe & The Juice | JOE & THE JUICE - Store Kongensgade 69B | Store Kongensgade 69B, 1264 København K  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «JOE & THE JUICE - Store Kongensgade 69B» (P 1032780985) er registreret på adressen; nærmeste række hos os 389 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   36. NY?     Joe & The Juice | Joe & The Juice - Airport Landside | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   40. NY?     Joe & The Juice | Joe & The Juice - Airport Landside | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «Joe & The Juice - Airport Landside» (P 1028209122) er registreret på adressen; nærmeste række hos os 346 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   37. NY?     Joe & The Juice | Joe & The Juice - Mosede Landevej 60 | Mosede Landevej 60, 2670 Greve  (registertjek: Joe & The Juice; 2 uger på listen)
+   41. NY?     Joe & The Juice | Joe & The Juice - Mosede Landevej 60 | Mosede Landevej 60, 2670 Greve  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «Joe & The Juice - Mosede Landevej 60» (P 1032755603) er registreret på adressen; nærmeste række hos os 6751 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   38. LUKKET? Joe & The Juice | Joe & The Juice Kastrup Tværvej C | Kastrup Tværvej C 6, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   42. LUKKET? Joe & The Juice | Joe & The Juice Kastrup Tværvej C | Kastrup Tværvej C 6, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   39. LUKKET? Joe & The Juice | Joe & The Juice Lufthavnstorvet | Lufthavnstorvet 2, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   43. LUKKET? Joe & The Juice | Joe & The Juice Lufthavnstorvet | Lufthavnstorvet 2, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   40. LUKKET? Joe & The Juice | Joe & The Juice Terminalgade 6 | Terminalgade 6, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   44. LUKKET? Joe & The Juice | Joe & The Juice Terminalgade 6 | Terminalgade 6, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   41. LUKKET? Joe & The Juice | Joe & The Juice Terminalvej Airside | Terminalvej Airside 12, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   45. LUKKET? Joe & The Juice | Joe & The Juice Terminalvej Airside | Terminalvej Airside 12, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   42. NY?     Joe & The Juice | Joe & the Juice, T3, C-Gates | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 2 uger på listen)
+   46. NY?     Joe & The Juice | Joe & the Juice, T3, C-Gates | Lufthavnsboulevarden 6, 2770 Kastrup  (registertjek: Joe & The Juice; 3 uger på listen)
          - smiley-registret: «Joe & the Juice, T3, C-Gates» (P 1025464857) er registreret på adressen; nærmeste række hos os 346 m
          - Mangler en kilde mere end registret, fx centrets egen butiksside
-   43. LUKKET? Norlys | Burger King | Skovsvinget 27, 5500 Middelfart  (kædens liste: norlys_bil; 2 uger på listen)
+   47. LUKKET? Norlys | Burger King | Skovsvinget 27, 5500 Middelfart  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   44. LUKKET? Norlys | Løvbjerg Struer | Søndergårdsvej 2, 7600 Struer  (kædens liste: norlys_bil; 2 uger på listen)
+   48. LUKKET? Norlys | Løvbjerg Struer | Søndergårdsvej 2, 7600 Struer  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   45. LUKKET? Norlys | McDonald's - Hvidovre | Kettevej 3, 2650 Hvidovre  (kædens liste: norlys_bil; 2 uger på listen)
+   49. LUKKET? Norlys | McDonald's - Hvidovre | Kettevej 3, 2650 Hvidovre  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   46. LUKKET? Norlys | McDonald's - Korsør | Energivej 4, 4220 Korsør  (kædens liste: norlys_bil; 2 uger på listen)
+   50. LUKKET? Norlys | McDonald's - Korsør | Energivej 4, 4220 Korsør  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   47. LUKKET? Norlys | McDonald's - Københavnsvej, Roskilde | Københavnsvej 118, 4000 Roskilde  (kædens liste: norlys_bil; 2 uger på listen)
+   51. LUKKET? Norlys | McDonald's - Københavnsvej, Roskilde | Københavnsvej 118, 4000 Roskilde  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   48. LUKKET? Norlys | McDonald's - Solrød, Karlslunde | Motelvej 2, 2690 Karlslunde  (kædens liste: norlys_bil; 2 uger på listen)
+   52. LUKKET? Norlys | McDonald's - Solrød, Karlslunde | Motelvej 2, 2690 Karlslunde  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   49. LUKKET? Norlys | Meny Charlottenlund - Jægersborg Alle | Jægersborg Alle 44, 2920 Charlottenlund  (kædens liste: norlys_bil; 2 uger på listen)
+   53. LUKKET? Norlys | Meny Charlottenlund - Jægersborg Alle | Jægersborg Alle 44, 2920 Charlottenlund  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   50. LUKKET? Norlys | Plantorama Hørsholm | Ådalsvej 50, 2970 Hørsholm  (kædens liste: norlys_bil; 2 uger på listen)
+   54. LUKKET? Norlys | Plantorama Hørsholm | Ådalsvej 50, 2970 Hørsholm  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   51. LUKKET? Norlys | Plantorama Kolding | Skovvangen 41, 6000 Kolding  (kædens liste: norlys_bil; 2 uger på listen)
+   55. LUKKET? Norlys | Plantorama Kolding | Skovvangen 41, 6000 Kolding  (kædens liste: norlys_bil; 3 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   52. LUKKET? Sports World | Sports World Aalborg | Bispensgade 5B, 9000 Aalborg  (kædens liste: sportsworld; 2 uger på listen)
+   56. LUKKET? Sports World | Sports World Aalborg | Bispensgade 5B, 9000 Aalborg  (kædens liste: sportsworld; 3 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   53. LUKKET? Sports World | Sports World Odense SV | Dalumvej 15, 5250 Odense SV  (kædens liste: sportsworld; 2 uger på listen)
+   57. LUKKET? Go'on | Go'on Herning | Rønnebærvej 7, 7400 Herning  (kædens liste: goon; 2 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   54. LUKKET? Go'on | Go'on Herning | Rønnebærvej 7, 7400 Herning  (kædens liste: goon; 1 uge på listen)
+   58. LUKKET? Min Købmand | MIN KØBMAND Moseby | Bleggravsvej 34, Moseby, 9490 Pandrup  (kædens liste: dagrofa; 2 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   55. LUKKET? Min Købmand | MIN KØBMAND Moseby | Bleggravsvej 34, Moseby, 9490 Pandrup  (kædens liste: dagrofa; 1 uge på listen)
-         - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   56. LUKKET? Norlys | Norlys Skagen | Auktionsvej 2, 9990 Skagen  (kædens liste: norlys_bil; 1 uge på listen)
+   59. LUKKET? Norlys | Norlys Skagen | Auktionsvej 2, 9990 Skagen  (kædens liste: norlys_bil; 2 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   57. LUKKET? OK | OK Aarup, Grønnemose | Industrivej 19, 5560 Aarup  (kædens liste: ok_chargers; 1 uge på listen)
+   60. LUKKET? OK | OK Aarup, Grønnemose | Industrivej 19, 5560 Aarup  (kædens liste: ok_chargers; 2 uger på listen)
          - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
-   58. LUKKET? Sports World | Sports World Valby | Valby Torvegade 13, 2500 Valby  (kædens liste: sportsworld; 1 uge på listen)
+   61. LUKKET? Svane Køkkenet | Svane Køkkenet Hjørring | Farøvej 1C, 9800 Hjørring  (kædens liste: svane; 2 uger på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
-   59. LUKKET? Svane Køkkenet | Svane Køkkenet Hjørring | Farøvej 1C, 9800 Hjørring  (kædens liste: svane; 1 uge på listen)
+   62. LUKKET? Flügger | Flügger farver Bogense | Ømosevej 11, 5400 Bogense  (kædens liste: fluegger; 1 uge på listen)
          - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
+   63. LUKKET? Flügger | Flügger farver Roslev | Hedegårdvej 1, 7870 Roslev  (kædens liste: fluegger; 1 uge på listen)
+         - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
+   64. LUKKET? Flügger | Flügger farver Skive, Resenvej | Resenvej 60E, 7800 Skive  (kædens liste: fluegger; 1 uge på listen)
+         - CVR har ingen enhed med kædens navn på adressen (hverken nu eller for 6 og 12 måneder siden)
+   65. LUKKET? Norlys | McDonald's - Vejlevej, Fredericia | Vejlevej 22, 7000 Fredericia  (kædens liste: norlys_bil; 1 uge på listen)
+         - Ladere står ikke i CVR; kun kildens fravær taler for en lukning
+   66. LUKKET? Terminalen | Terminalen Birkerød A/S | Bistrupvej 126, 3460 Birkerød  (CVR-tjek, ingen egen liste; 1 uge på listen)
+         - CVR: P 1008440227 «Terminalen A/S» ophørte 2026-12-01
+         - Mangler en kilde mere: kædens nye adresse eller en ny forretning på adressen
